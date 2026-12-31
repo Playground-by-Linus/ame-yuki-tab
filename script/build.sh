@@ -1,7 +1,7 @@
 #!/bin/bash
 
 build() {
-    echo 'Building Hackertab...'
+    echo 'Building ame-yuki-tab...'
     tsc
     vite build "$@"
 }

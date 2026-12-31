@@ -17,15 +17,10 @@ enum Objects {
   CARD = 'Card',
   SEARCH_ENGINE = 'Search Engine',
   LISTING_MODE = 'Listing Mode',
-  CHANGE_LOG = 'Change Log',
-  MARKETING_CAMPAIGN = 'Marketing Campaign',
-  ONBOARDING = 'Onboarding',
   RSS = 'Rss',
   DO_NOT_DISTURB = 'DND',
   DISPLAY_LAYOUT = 'Display Layout',
   FEED = 'Feed',
-  ADV = 'Adv',
-  DONATION = 'Donation',
 }
 
 enum Verbs {
@@ -73,7 +68,6 @@ export enum Attributes {
   TITLE = 'Title',
   LINK = 'Link',
   SOURCE_TAGS = 'Source Tags',
-  CAMPAIGN_ID = 'Campaign Id',
   OCCUPATION = 'Occupation',
   MAX_VISIBLE_CARDS = 'Max Visible Cards',
   DURATION = 'Duration',
@@ -129,21 +123,6 @@ export const setupIdentification = () => {
   })
 }
 
-export const trackDonationOpen = (campaignId: string, attributes: { [P: string]: string } = {}) => {
-  trackEvent({
-    object: Objects.DONATION,
-    verb: Verbs.OPEN,
-    attributes: { [Attributes.CAMPAIGN_ID]: campaignId, ...attributes },
-  })
-}
-
-export const trackDonationView = (campaignId: string, attributes: { [P: string]: string } = {}) => {
-  trackEvent({
-    object: Objects.DONATION,
-    verb: Verbs.VIEW,
-    attributes: { [Attributes.CAMPAIGN_ID]: campaignId, ...attributes },
-  })
-}
 export const trackPageView = (pageName: string, dndModeActive: boolean = false) => {
   trackEvent({
     object: Objects.PAGE,
@@ -280,50 +259,6 @@ export const trackCardDateRangeSelect = (sourceName: string, dateRange: string) 
     object: Objects.CARD,
     verb: Verbs.SELECT,
     attributes: { [Attributes.DATE_RANGE]: dateRange, [Attributes.SOURCE]: sourceName },
-  })
-}
-
-export const trackChangeLogOpen = () => {
-  trackEvent({
-    object: Objects.CHANGE_LOG,
-    verb: Verbs.OPEN,
-  })
-}
-
-export const trackAdvOpen = (campaignId: string, additionalParams?: { [key: string]: string }) => {
-  trackEvent({
-    object: Objects.ADV,
-    verb: Verbs.OPEN,
-    attributes: { [Attributes.CAMPAIGN_ID]: campaignId, ...additionalParams },
-  })
-}
-
-export const trackAdvView = (campaignId: string, additionalParams?: { [key: string]: string }) => {
-  trackEvent({
-    object: Objects.ADV,
-    verb: Verbs.VIEW,
-    attributes: { [Attributes.CAMPAIGN_ID]: campaignId, ...additionalParams },
-  })
-}
-
-export const trackOnboardingStart = () => {
-  trackEvent({
-    object: Objects.ONBOARDING,
-    verb: Verbs.START,
-  })
-}
-
-export const trackOnboardingSkip = () => {
-  trackEvent({
-    object: Objects.ONBOARDING,
-    verb: Verbs.SKIP,
-  })
-}
-
-export const trackOnboardingFinish = () => {
-  trackEvent({
-    object: Objects.ONBOARDING,
-    verb: Verbs.FINISH,
   })
 }
 

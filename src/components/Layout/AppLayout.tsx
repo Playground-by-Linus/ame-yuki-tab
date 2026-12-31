@@ -1,7 +1,6 @@
 import React, { useEffect } from 'react'
 import { Outlet } from 'react-router-dom'
 import BeatLoader from 'react-spinners/BeatLoader'
-import { AdInitializer, StickyBanner } from 'src/features/adv'
 import { AuthModal, useAuth } from 'src/features/auth'
 import { usePostStreak } from 'src/features/hits'
 import { identifyUserStreak } from 'src/lib/analytics'
@@ -27,8 +26,6 @@ export const AppLayout = () => {
   return (
     <AuthProvider>
       <div className="flex h-screen flex-col overflow-hidden">
-        <StickyBanner />
-        <AdInitializer />
         <div className="flex min-h-0 w-full flex-1 text-text-primary">
           {windowPanelVisible && <WindowPanel />}
           <div className="flex min-w-0 flex-1 flex-col">

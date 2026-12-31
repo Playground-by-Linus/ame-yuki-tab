@@ -1,10 +1,7 @@
 import clsx from 'clsx'
-import React, { useEffect, useState } from 'react'
-import { AdvBanner } from 'src/features/adv'
-import { useAuth } from 'src/features/auth'
+import React from 'react'
 import { DesktopBreakpoint } from 'src/providers/DesktopBreakpoint'
 import { MobileBreakpoint } from 'src/providers/MobileBreakpoint'
-import { useUiStore } from 'src/stores/ui'
 import { CardPropsType } from 'src/types'
 
 type RootCardProps = CardPropsType & {
@@ -13,21 +10,8 @@ type RootCardProps = CardPropsType & {
   settingsComponent?: React.ReactNode
 }
 export const Card = React.forwardRef<HTMLDivElement, RootCardProps>(
-  (
-    { meta, titleComponent, settingsComponent, className, withAds = false, children, knob },
-    ref
-  ) => {
+  ({ meta, titleComponent, settingsComponent, className, children, knob }, ref) => {
     const { label } = meta
-    const [canAdsLoad, setCanAdsLoad] = useState(true)
-    const { user } = useAuth()
-    const dndOverlayVisible = useUiStore((state) => state.dndOverlayVisible)
-
-    useEffect(() => {
-      if (!withAds) {
-        return
-      }
-      setCanAdsLoad(!dndOverlayVisible)
-    }, [withAds, dndOverlayVisible])
 
     return (
       <div
@@ -54,12 +38,6 @@ export const Card = React.forwardRef<HTMLDivElement, RootCardProps>(
             </div>
           </DesktopBreakpoint>
         </div>
-
-        {canAdsLoad && withAds && !user?.isSupporter && (
-          <div className="relative snap-start py-3 empty:hidden">
-            <AdvBanner />
-          </div>
-        )}
 
         <div className="app-scrollbar feed-column flex grow flex-col overflow-x-hidden overflow-y-auto pb-8 pr-2">
           {children}

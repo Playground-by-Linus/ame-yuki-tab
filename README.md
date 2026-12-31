@@ -1,8 +1,10 @@
-# 雨雪新分頁 ame-yuki-tab
+<img src="public/logos/logo128.png" width="72" alt="ame-yuki-tab 圖示：雨夜與雪日之間的一把紅傘">
+
+# ame-yuki-tab
 
 把每一個新分頁變成一扇窗：深色主題是雨夜，淺色主題是雪日；窗邊是時鐘、日期和 Google 搜尋，右側是每天要看的開發、AI 與設計內容。
 
-這是 [medyo/hackertab.dev](https://github.com/medyo/hackertab.dev) 2.1.2 的個人改作版，不是官方版本。安裝後在瀏覽器裡顯示的名稱是「Hackertab 個人版」。
+改作自 [medyo/hackertab.dev](https://github.com/medyo/hackertab.dev) 2.1.2，與原專案沒有隸屬關係。
 
 | 雨夜（深色） | 雪日（淺色） |
 | --- | --- |
@@ -12,7 +14,7 @@
 
 - **窗景**：左側是即時繪製的街景，有水滴、霧氣和雪，滑鼠滑過可以擦開霧氣。視窗寬度 1024px 以上才會出現；系統設為減少動態效果時會停在靜止畫面。
 - **問 Google**：搜尋列預設用 Google 搜尋。也可以在「設定 → 搜尋列」改成 ChatGPT、Claude、Mistral、Perplexity、Grok，或加入自己的網址。
-- **沒有廣告**：不顯示廣告，也不向廣告伺服器送出請求。
+- **沒有廣告和推廣**：廣告、贊助按鈕、更新日誌和初次導覽的程式都已移除，開啟文章時也不會在網址加上來源標記。
 - **內建來源**：Hacker News、GitHub、Simon Willison、Spoon & Tamago、iThome、Sidebar、Codrops、Dezeen。可以在設定裡增減，或加入自己的 RSS。
 - **繁體中文介面**：日期直排，內文使用 Zen Kaku Gothic New，時鐘使用 Zen Old Mincho。
 
@@ -55,11 +57,19 @@ npx tsc --noEmit   # 型別檢查
 | 內建 RSS 與預設順序 | `src/config/defaultSources.ts` |
 | 介面配色 | `src/assets/variables.css` |
 
-在 `src/config/defaultSources.ts` 加入新的 RSS 時，也要把網站加進 `public/base.manifest.json` 的 `host_permissions`，擴充功能才能直接讀取；沒有加的話會改由 Hackertab 的伺服器代為讀取。
+在 `src/config/defaultSources.ts` 加入新的 RSS 時，也要把網站加進 `public/base.manifest.json` 的 `host_permissions`，擴充功能才能直接讀取；沒有加的話會改由原作者的伺服器代為讀取。
 
 ## 資料從哪裡來
 
-Hacker News、GitHub 等內容仍由原作者的 Hackertab API（`api.hackertab.dev`）提供，不在這個 repo 裡。那個服務停止時，這些欄位會讀不到內容。
+| 內容 | 來源 |
+| --- | --- |
+| 內建與自訂的 RSS | 直接向各網站讀取；讀不到時改由 `api.hackertab.dev` 代讀 |
+| Hacker News、GitHub 等內建欄位、推薦牆 | 原作者的 `api.hackertab.dev` |
+| 「主題」設定的清單 | 原作者的 `api.hackertab.dev` |
+
+原作者的服務停止時，後兩項會讀不到內容。
+
+使用統計、錯誤回報和登入的程式還在，但需要各自的金鑰才會運作；依上面的指令建置時沒有金鑰，所以不會送出資料，也不能登入。
 
 ## 授權與致謝
 
