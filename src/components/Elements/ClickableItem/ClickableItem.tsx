@@ -1,5 +1,4 @@
 import React from 'react'
-import { ref } from 'src/config'
 import { trackLinkOpen } from 'src/lib/analytics'
 
 import { useUserPreferences } from 'src/stores/preferences'
@@ -12,14 +11,12 @@ type ClickableItemProps = {
   analyticsAttributes: {
     [key: string]: string | number | undefined
   }
-  appendRef?: boolean
 }
 export const ClickableItem = ({
   link,
   className,
   children,
   analyticsAttributes,
-  appendRef = false,
 }: ClickableItemProps) => {
   const { openLinksNewTab } = useUserPreferences()
   const safeLink = getSafeHttpUrl(link)
@@ -33,16 +30,8 @@ export const ClickableItem = ({
       return
     }
 
-    let destination = safeLink
-    if (appendRef) {
-      const url = new URL(safeLink)
-      const [name, value] = ref.split('=')
-      url.searchParams.set(name, value)
-      destination = url.toString()
-    }
-
     const target = openLinksNewTab ? '_blank' : '_self'
-    window.open(destination, target, target === '_blank' ? 'noopener,noreferrer' : undefined)
+    window.open(safeLink, target, target === '_blank' ? 'noopener,noreferrer' : undefined)
   }
 
   return (

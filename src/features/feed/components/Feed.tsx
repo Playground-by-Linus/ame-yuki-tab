@@ -2,7 +2,6 @@ import useInfiniteScroll from 'react-infinite-scroll-hook'
 import PropagateLoader from 'react-spinners/PropagateLoader'
 import { trackFeedScroll } from 'src/lib/analytics'
 import { useUserPreferences } from 'src/stores/preferences'
-import { FeedItemData } from 'src/types'
 import { useGetFeed } from '../api/getFeed'
 import { FeedItem } from './feedItems/FeedItem'
 
@@ -24,28 +23,6 @@ export const Feed = () => {
     fetchNextPage,
   } = useGetFeed({
     tags: (activeTag ? [activeTag] : userSelectedTags).map((tag) => tag.value),
-    config: {
-      select: (data) => {
-        return {
-          ...data,
-          pages: data.pages.map((page, pageIndex) => {
-            const items = page.data
-            const result: FeedItemData[] = []
-            items.forEach((item, index) => {
-              if (pageIndex == 0 && index === 3) {
-                result.push({ type: 'ad', id: `ad-${pageIndex}-${index}` })
-              }
-              result.push(item)
-            })
-
-            return {
-              ...page,
-              data: result,
-            }
-          }),
-        }
-      },
-    },
   })
 
   const [infiniteRef, { rootRef }] = useInfiniteScroll({

@@ -100,7 +100,7 @@ const ConferencesItem = ({ item, analyticsTag }: BaseItemPropsType<Conference>) 
               title: `${item.title}, ${conferenceLocation?.label || ''}`,
               startDate,
               endDate,
-              description: `詳情：${item.url}\n由 Hackertab 加入`,
+              description: `詳情：${item.url}\n由 ame-yuki-tab 加入`,
               location: location,
             })
           }}

@@ -1,28 +1,21 @@
 import { clsx } from 'clsx'
-import { useCallback, useEffect, useState } from 'react'
-import { FaCrown } from 'react-icons/fa'
+import { useCallback, useEffect } from 'react'
 import { FiBookmark, FiColumns, FiGrid, FiMenu, FiMoon, FiSettings } from 'react-icons/fi'
 import { Link, useLocation, useNavigate } from 'react-router-dom'
 import StreakIcon from 'src/assets/icons/fire_icon.svg?react'
 import { UserTags } from 'src/components/Elements/UserTags'
+import { name } from 'src/config'
 import { useAuth } from 'src/features/auth'
-import { Changelog } from 'src/features/changelog'
-import { useRemoteConfigStore } from 'src/features/remoteConfig'
 import { useWindowPanelVisible } from 'src/features/window'
 import { trackDNDDisable, trackDisplayTypeChange } from 'src/lib/analytics'
 import { useUserPreferences } from 'src/stores/preferences'
 import { useUiStore } from 'src/stores/ui'
 import { applyThemePreference } from 'src/utils/ThemeUtils'
-import { lazyImport } from 'src/utils/lazyImport'
 import { Button, CircleButton } from '../Elements'
 import { SearchEngineBar } from '../Elements/SearchBar/SearchEngineBar'
 
-const { DonateModal } = lazyImport(() => import('src/features/donate'), 'DonateModal')
-
 export const Header = () => {
   const { user, isConnected, isConnecting } = useAuth()
-  const [openDonateModal, setOpenDonateModal] = useState(false)
-  const paywall = useRemoteConfigStore((state) => state.paywall)
   const dndOverlayVisible = useUiStore((state) => state.dndOverlayVisible)
   const setSettingsDrawerOpen = useUiStore((state) => state.setSettingsDrawerOpen)
   const { theme, setDNDDuration, isDNDModeActive, layout, setLayout } = useUserPreferences()
@@ -60,9 +53,8 @@ export const Header = () => {
             <Link
               to="/"
               className="text-base font-medium leading-none text-text-primary no-underline">
-              Hackertab
+              {name}
             </Link>
-            <Changelog />
           </span>
         )}
 
@@ -108,15 +100,8 @@ export const Header = () => {
               </span>
             </CircleButton>
           )}
-          {paywall?.enabled && (
-            <Button onClick={() => setOpenDonateModal(true)} className="ml-2">
-              <FaCrown />
-              {paywall.headerCta}
-            </Button>
-          )}
         </div>
 
-        {openDonateModal && <DonateModal setModalOpen={setOpenDonateModal} />}
         {!windowPanelVisible && location.pathname === '/' && (
           <div className="hidden w-full md:block">
             <UserTags />

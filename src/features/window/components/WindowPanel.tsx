@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom'
 import { SearchEngineBar } from 'src/components/Elements/SearchBar/SearchEngineBar'
-import { Changelog } from 'src/features/changelog'
+import { name } from 'src/config'
 import { WindowCanvas } from './WindowCanvas'
 import { WindowClock } from './WindowClock'
 
@@ -12,9 +12,8 @@ export const WindowPanel = () => (
     <div className="pointer-events-none relative flex flex-col gap-10 [&_a]:pointer-events-auto [&_button]:pointer-events-auto">
       <div className="flex h-8 items-center gap-2">
         <Link to="/" className="text-base font-medium leading-none !text-current no-underline">
-          Hackertab
+          {name}
         </Link>
-        <Changelog />
       </div>
       <WindowClock />
     </div>
