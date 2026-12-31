@@ -41,7 +41,7 @@ export function LobstersCard(props: CardPropsType) {
           sortOptions={(defaults) => [
             ...defaults,
             {
-              label: 'Points',
+              label: '分數',
               value: 'points_count',
               icon: <BiSolidCircle />,
             },

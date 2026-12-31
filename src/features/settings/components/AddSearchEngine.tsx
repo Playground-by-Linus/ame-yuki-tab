@@ -15,17 +15,17 @@ export const AddSearchEngine = () => {
 
   const onAddSearchEngine = async () => {
     if (!searchEngineUrl) {
-      setInputFeedback('Please provide a valid Prompt engine URL')
+      setInputFeedback('請輸入網址')
       return
     }
 
     if (!isValidURL(searchEngineUrl)) {
-      setInputFeedback('Invalid AI prompt Engine URL. Please check and try again')
+      setInputFeedback('網址格式不對，請檢查後再試一次')
       return
     }
 
     if (mergedEngines.some((se) => se.url === searchEngineUrl)) {
-      setInputFeedback('AI Prompt Engine already exists')
+      setInputFeedback('這個搜尋列已經加過了')
       return
     }
 
@@ -34,11 +34,11 @@ export const AddSearchEngine = () => {
     const label = url.hostname.replace('www.', '').split('.')[0]
 
     addSearchEngine({ label: label, url: searchEngineUrl, default: false })
-    setInputFeedback('AI Prompt Engine added successfully')
+    setInputFeedback('已加入')
   }
 
   return (
-    <SettingsField title="AI prompt Engine URL">
+    <SettingsField title="網址">
       <SettingsFormRow>
         <SettingsTextInput
           type="text"
@@ -48,7 +48,7 @@ export const AddSearchEngine = () => {
         />
         <div>
           <Button startIcon={<TiPlus />} size="small" onClick={onAddSearchEngine}>
-            Add
+            加入
           </Button>
         </div>
       </SettingsFormRow>

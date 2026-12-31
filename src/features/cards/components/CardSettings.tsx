@@ -38,12 +38,12 @@ type CardSettingsProps = {
   sortOptions?: ((defaults: SortOption[]) => SortOption[]) | SortOption[]
 }
 
-const DEFAULT_SORT_OPTIONS = [{ label: 'Newest', value: 'published_at', icon: <MdDateRange /> }]
-const SPECIAL_LABELS = ['global', MY_LANGUAGES_OPTION.label.toLowerCase()]
+const DEFAULT_SORT_OPTIONS = [{ label: '最新', value: 'published_at', icon: <MdDateRange /> }]
+const SPECIAL_LABELS = ['全部', MY_LANGUAGES_OPTION.label.toLowerCase()]
 export const CARD_MENU_ITEM_CLASS =
-  'card-menu-item flex w-full flex-row items-center gap-2 font-sans text-base [&_svg]:text-[1.1em]'
+  'card-menu-item flex w-full flex-row items-center gap-2 font-sans text-sm [&_svg]:text-[1.1em]'
 export const CARD_MENU_CLASS =
-  '!rounded-xl !border !border-card-border !bg-card-bg !text-text-primary !shadow-[0_0_20px_var(--card-border-color)]'
+  '!rounded-xl !border !border-card-border !bg-card-bg !text-text-primary !shadow-xl'
 
 const CardSettings = ({
   id,
@@ -56,15 +56,14 @@ const CardSettings = ({
   customStartMenuItems,
   sortOptions,
 }: CardSettingsProps) => {
-  const { openLinksNewTab, removeCard, setCardSettings, cardSettings } =
-    useUserPreferences(
-      useShallow((state) => ({
-        openLinksNewTab: state.openLinksNewTab,
-        removeCard: state.removeCard,
-        setCardSettings: state.setCardSettings,
-        cardSettings: state.cardsSettings?.[id],
-      }))
-    )
+  const { openLinksNewTab, removeCard, setCardSettings, cardSettings } = useUserPreferences(
+    useShallow((state) => ({
+      openLinksNewTab: state.openLinksNewTab,
+      removeCard: state.removeCard,
+      setCardSettings: state.setCardSettings,
+      cardSettings: state.cardsSettings?.[id],
+    }))
+  )
 
   const userTagsMemo = useCardLanguageOptions(globalTag)
 
@@ -97,11 +96,11 @@ const CardSettings = ({
         {...anchorProps}
         ref={anchorRef}
         type="button"
-        aria-label={`Open ${id} card settings`}
+        aria-label="開啟這一欄的設定"
         aria-haspopup="menu"
         aria-expanded={menuProps.state === 'open' || menuProps.state === 'opening'}
         className={clsx(
-          'flex cursor-pointer items-center justify-center focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary',
+          'flex size-8 cursor-pointer items-center justify-center text-base hover:text-text-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary',
           isMobile && 'size-full'
         )}
         onKeyDown={(event) => {
@@ -117,7 +116,7 @@ const CardSettings = ({
         {...menuProps}
         {...hoverProps}
         anchorRef={anchorRef}
-        aria-label={`${id} card settings`}
+        aria-label="這一欄的設定"
         portal={true}
         menuClassName={CARD_MENU_CLASS}
         direction={'bottom'}
@@ -134,7 +133,7 @@ const CardSettings = ({
             menuClassName={CARD_MENU_CLASS}
             label={
               <span className="flex w-full items-center gap-2">
-                <AiOutlineCode /> Language
+                <AiOutlineCode /> 主題
               </span>
             }
           >
@@ -164,7 +163,7 @@ const CardSettings = ({
             label={
               <span className="flex w-full items-center gap-2">
                 <LiaSortSolid />
-                Sort by
+                排序
               </span>
             }
           >
@@ -190,11 +189,11 @@ const CardSettings = ({
           }}
         >
           <IoTrashBinOutline />
-          Remove card
+          移除這一欄
         </MenuItem>
         <MenuItem className={CARD_MENU_ITEM_CLASS} onClick={onOpenSourceUrlClicked} disabled={!url}>
           <BsBoxArrowInUpRight />
-          Open in new tab
+          前往原站
         </MenuItem>
       </ControlledMenu>
     </>

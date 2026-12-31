@@ -14,7 +14,7 @@ import { CardLanguagePill } from '../CardLanguagePill'
 import { CARD_MENU_ITEM_CLASS, MemoizedCardSettings } from '../CardSettings'
 import RepoItem from './RepoItem'
 
-const GLOBAL_TAG = { label: 'Global', value: 'global' }
+const GLOBAL_TAG = { label: '全部', value: 'global' }
 
 export function GithubCard(props: CardPropsType) {
   const { meta } = props
@@ -56,10 +56,10 @@ export function GithubCard(props: CardPropsType) {
   const headerTitle = useMemo(() => {
     return (
       <>
-        Github{' '}
+        GitHub{' '}
         <CardLanguagePill source={meta.value} fallbackTag={GLOBAL_TAG} selectedTag={selectedTag} />{' '}
         <CardHeaderPill
-          label="Change GitHub date range"
+          label="切換時間範圍"
           options={dateRanges}
           value={selectedDateRange.value}
           onSelect={(dateRange) => setCardSettings(meta.value, { ...cardSettings, dateRange })}
@@ -100,17 +100,17 @@ export function GithubCard(props: CardPropsType) {
           }
           sortOptions={[
             {
-              label: 'Stars',
+              label: '星數',
               value: 'stars_count',
               icon: <VscStarFull />,
             },
             {
-              label: 'Stars today',
+              label: '期間新增星數',
               value: 'stars_in_range',
               icon: <VscStarFull />,
             },
             {
-              label: 'Forks',
+              label: '分支數',
               value: 'forks_count',
               icon: <VscRepoForked />,
             },

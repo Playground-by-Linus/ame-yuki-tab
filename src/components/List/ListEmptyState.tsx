@@ -10,11 +10,9 @@ export const ListEmptyState = ({ emptyStateFilters = [], onClearFilters }: ListE
   return (
     <div className="m-auto flex w-full flex-col items-center gap-4 p-4 text-center text-base leading-6">
       <div>
-        <p className="font-semibold">No items found.</p>
+        <p className="font-semibold">沒有符合的內容</p>
         <p>
-          {emptyStateFilters.length > 0
-            ? 'Try removing some filters to find results.'
-            : 'Check back later for fresh content.'}
+          {emptyStateFilters.length > 0 ? '拿掉幾個篩選條件試試看。' : '晚點再回來看新的內容。'}
         </p>
       </div>
       {emptyStateFilters.length > 0 && (
@@ -27,13 +25,13 @@ export const ListEmptyState = ({ emptyStateFilters = [], onClearFilters }: ListE
               onClick={filter.onRemove}
               endIcon={<IoIosClose aria-hidden="true" />}
             >
-              <span className="sr-only">Remove filter: </span>
+              <span className="sr-only">移除篩選： </span>
               <span className="min-w-0 break-words">{filter.label}</span>
             </Button>
           ))}
           {onClearFilters && (
             <Button size="small" variant="primary" onClick={onClearFilters}>
-              Clear all
+              全部清除
             </Button>
           )}
         </div>

@@ -4,16 +4,17 @@ import { FaBuilding, FaEnvelope, FaRss, FaUsers } from 'react-icons/fa'
 import { Button, ChipsSet, ConfirmModal, Modal, showToast } from 'src/components/Elements'
 import { SettingsContentLayout } from 'src/components/Layout/SettingsContentLayout/SettingsContentLayout'
 import { SUPPORTED_CARDS } from 'src/config/supportedCards'
+import CardIcon from 'src/features/cards/components/rssCard/CardIcon'
 import { trackSourceAdd, trackSourceRemove } from 'src/lib/analytics'
 import { useUserPreferences } from 'src/stores/preferences'
 import { Option } from 'src/types'
 import { RssSetting } from './RssSetting'
 
 const SOURCE_GROUPS = [
-  { value: 'platforms', label: 'Platforms & Forums', icon: <FaUsers /> },
-  { value: 'company-blogs', label: 'Company Blogs', icon: <FaBuilding /> },
-  { value: 'newsletters', label: 'Newsletters', icon: <FaEnvelope /> },
-  { value: 'rss', label: 'Custom RSS Feeds', icon: <FaRss /> },
+  { value: 'platforms', label: '平台與論壇', icon: <FaUsers /> },
+  { value: 'company-blogs', label: '公司部落格', icon: <FaBuilding /> },
+  { value: 'newsletters', label: '電子報', icon: <FaEnvelope /> },
+  { value: 'rss', label: '我的 RSS', icon: <FaRss /> },
 ]
 
 export const SourceSettings = () => {
@@ -44,7 +45,7 @@ export const SourceSettings = () => {
         label: source.label,
         value: source.value,
         removeable: true,
-        icon: <img src={source.icon as string} alt="" />,
+        icon: <CardIcon url={source.icon as string} />,
       }))
     }
     Object.values(groups).forEach((sources) =>
@@ -55,14 +56,14 @@ export const SourceSettings = () => {
 
   return (
     <SettingsContentLayout
-      title="Sources"
-      description={`Your feed will be tailored by following the sources you are interested in.`}
+      title="來源"
+      description={`點一下就能加入或移除，主畫面會依這裡的選擇排列。`}
       actions={
         <Button
           startIcon={<FaRss />}
           className="shrink-0 whitespace-nowrap"
           onClick={() => setShowAddSource(true)}>
-          Add new source
+          加入 RSS
         </Button>
       }>
       <>
@@ -70,20 +71,17 @@ export const SourceSettings = () => {
           <Modal
             showModal={showAddSource}
             onClose={() => setShowAddSource(false)}
-            header={{ title: 'Add new source', icon: <FaRss /> }}>
+            header={{ title: '加入 RSS', icon: <FaRss /> }}>
             <div className="flex flex-col gap-4">
-              <p className="text-sm text-text-secondary">
-                Can't find your favorite source? Add its RSS feed URL here and it will be available
-                in your feed.
-              </p>
+              <p className="text-sm text-text-secondary">貼上 RSS 網址，它會變成主畫面的一欄。</p>
               <RssSetting onAdded={() => setShowAddSource(false)} />
             </div>
           </Modal>
         )}
         <ConfirmModal
           showModal={confirmDelete.showModal}
-          title={`Confirm delete source: ${confirmDelete.option?.label}`}
-          description={`Are you sure you want to delete ${confirmDelete.option?.label} source? This action cannot be undone.`}
+          title={`刪除 ${confirmDelete.option?.label}？`}
+          description="刪除後要重新貼上 RSS 網址才能加回來。"
           onClose={() =>
             setConfirmDelete({
               showModal: false,
@@ -101,7 +99,7 @@ export const SourceSettings = () => {
             const newCards = cards.filter((card) => card.name !== confirmDelete.option?.value)
             setCards(newCards)
             setUserCustomCards(newUserCards)
-            showToast(`${confirmDelete.option.label} deleted`, { variant: 'success' })
+            showToast(`已刪除 ${confirmDelete.option.label}`, { variant: 'success' })
             setConfirmDelete({ showModal: false, option: undefined })
           }}
         />
@@ -153,11 +151,11 @@ export const SourceSettings = () => {
                             },
                           ])
                           trackSourceAdd(changes.option.value)
-                          showToast(`Following ${changes.option.label}`, { variant: 'success' })
+                          showToast(`已加入 ${changes.option.label}`, { variant: 'success' })
                         } else {
                           setCards(cards.filter((card) => card.name !== changes.option.value))
                           trackSourceRemove(changes.option.value)
-                          showToast(`Unfollowed ${changes.option.label}`, { variant: 'info' })
+                          showToast(`已移除 ${changes.option.label}`, { variant: 'info' })
                         }
                       }}
                     />

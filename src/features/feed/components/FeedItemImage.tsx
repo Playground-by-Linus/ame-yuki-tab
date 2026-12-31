@@ -28,7 +28,7 @@ export const FeedItemImage = ({ imageUrl, fallbackImage }: FeedItemImageProps) =
           {fallbackImage || (
             <div className="flex h-full w-full items-center justify-center">
               <BiNews size={52} />
-              <span>Cover image not found</span>
+              <span>沒有封面圖</span>
             </div>
           )}
         </div>

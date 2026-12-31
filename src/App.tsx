@@ -1,4 +1,3 @@
-import clsx from 'clsx'
 import { useEffect, useLayoutEffect } from 'react'
 import { DNDLayout } from 'src/components/Layout'
 import { setupAnalytics, setupIdentification, trackPageView } from 'src/lib/analytics'
@@ -11,14 +10,8 @@ const { OnboardingModal } = lazyImport(() => import('src/features/onboarding'), 
 
 export const App = () => {
   const setDndOverlayVisible = useUiStore((state) => state.setDndOverlayVisible)
-  const {
-    maxVisibleCards,
-    onboardingCompleted,
-    isDNDModeActive,
-    layout,
-    DNDDuration,
-    setDNDDuration,
-  } = useUserPreferences()
+  const { maxVisibleCards, onboardingCompleted, isDNDModeActive, DNDDuration, setDNDDuration } =
+    useUserPreferences()
 
   useLayoutEffect(() => {
     document.documentElement.style.setProperty('--user-cards-count', maxVisibleCards.toString())
@@ -61,13 +54,7 @@ export const App = () => {
   return (
     <>
       {!onboardingCompleted && <OnboardingModal />}
-      <div
-        className={clsx(
-          'flex h-full min-h-0 flex-col overflow-y-scroll [scroll-snap-type:y_mandatory] [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden [&>*]:snap-end',
-          layout === 'cards'
-            ? 'md:mx-[1%]'
-            : 'md:mt-[1%] md:shadow-[0_-10px_20px_-15px_var(--card-border-color)]'
-        )}>
+      <div className="flex h-full min-h-0 flex-col overflow-y-scroll [scroll-snap-type:y_mandatory] [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden [&>*]:snap-end">
         {isDNDModeActive() && <DNDLayout />}
         <AppContentLayout />
       </div>

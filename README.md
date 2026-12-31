@@ -1,161 +1,67 @@
-# Hackertab
+# 雨雪新分頁 ame-yuki-tab
 
-### Your developer world, one new tab.
+把每一個新分頁變成一扇窗：深色主題是雨夜，淺色主題是雪日；窗邊是時鐘、日期和 Google 搜尋，右側是每天要看的開發、AI 與設計內容。
 
-Bring developer news, trending repositories, engineering blogs, and newsletters into one customizable dashboard. Follow your stack, choose your sources, and make your new tab a useful starting point.
+這是 [medyo/hackertab.dev](https://github.com/medyo/hackertab.dev) 2.1.2 的個人改作版，不是官方版本。安裝後在瀏覽器裡顯示的名稱是「Hackertab 個人版」。
 
-**[Install for Chrome](https://bit.ly/hackertab-ch)** · **[Install for Firefox](https://bit.ly/hackertab-ff)** · **[Open the web app](https://now.hackertab.dev)**
+| 雨夜（深色） | 雪日（淺色） |
+| --- | --- |
+| ![雨夜主題：左側是雨中街景與時鐘，右側是文章分欄](demo/rain.jpg) | ![雪日主題：左側是下雪的街景與時鐘，右側是文章分欄](demo/snow.jpg) |
 
-![Hackertab dashboard with developer news and trending repositories](demo/demo_hackertab.dev.jpeg)
+## 和原版不一樣的地方
 
-## Keep up with what you care about
+- **窗景**：左側是即時繪製的街景，有水滴、霧氣和雪，滑鼠滑過可以擦開霧氣。視窗寬度 1024px 以上才會出現；系統設為減少動態效果時會停在靜止畫面。
+- **問 Google**：搜尋列預設用 Google 搜尋。也可以在「設定 → 搜尋列」改成 ChatGPT、Claude、Mistral、Perplexity、Grok，或加入自己的網址。
+- **沒有廣告**：不顯示廣告，也不向廣告伺服器送出請求。
+- **內建來源**：Hacker News、GitHub、Simon Willison、Spoon & Tamago、iThome、Sidebar、Codrops、Dezeen。可以在設定裡增減，或加入自己的 RSS。
+- **繁體中文介面**：日期直排，內文使用 Zen Kaku Gothic New，時鐘使用 Zen Old Mincho。
 
-Your interests span more than one website. Hackertab brings your developer reading together, without asking you to change where you find it.
+## 安裝到 Chrome
 
-- 💻 **Follow your stack.** Personalize your dashboard around programming languages, frameworks, and topics.
-- 🗂️ **Choose your sources.** Follow developer communities, engineering blogs, and upcoming events.
-- 📨 **Keep up with newsletters.** Read Android Weekly, This Week in React, and weekly.tf alongside your other sources.
-- ✨ **Discover relevant articles.** Explore an AI-powered feed based on your selected interests.
-- 📡 **Bring your own feeds.** Add custom RSS feeds beyond the built-in catalog.
-- ⚙️ **Make room for your workflow.** Reorder sources, switch layouts, and control how many cards appear.
-- 🔖 **Save it for later.** Bookmark articles to revisit.
-- 🌙 **Read comfortably.** Choose a light or dark theme, and pause the feed with Do Not Disturb when it’s time to focus.
-
-## Your sources, together
-
-### Developer communities
-
-GitHub · Hacker News · DEV Community · Hashnode · Reddit · Lobsters · Product Hunt · freeCodeCamp · Medium · Indie Hackers · HackerNoon
-
-[Suggest a developer community](https://github.com/medyo/hackertab.dev/issues/new?title=Source%20suggestion%3A%20Developer%20community)
-
-### Engineering blogs
-
-Cloudflare · Docker · Netflix · Meta Engineering · OpenAI · Sentry · Datadog · Apple Developer · LogRocket
-
-[Suggest an engineering blog](https://github.com/medyo/hackertab.dev/issues/new?title=Source%20suggestion%3A%20Engineering%20blog)
-
-### Newsletters
-
-Android Weekly · This Week in React · weekly.tf
-
-[Suggest a newsletter](https://github.com/medyo/hackertab.dev/issues/new?title=Source%20suggestion%3A%20Newsletter)
-
-### Events and custom feeds
-
-Discover upcoming developer events through Confs.tech, or add your own RSS feeds.
-
-[Suggest an event source or RSS feed](https://github.com/medyo/hackertab.dev/issues/new?title=Source%20suggestion%3A%20Events%20or%20RSS)
-
-## Get started
-
-1. Install Hackertab for [Chrome](https://bit.ly/hackertab-ch) or [Firefox](https://bit.ly/hackertab-ff).
-2. Open a new tab.
-3. Choose your interests and sources.
-
-No extension needed to try it: [open Hackertab in your browser](https://now.hackertab.dev).
-
-## Development
-
-This repository contains the Hackertab web frontend and browser extension builds. The local setup below connects to the hosted Hackertab API; it does not run the backend locally.
-
-### Requirements
-
-- Node.js 22 (22.12 or newer)
-- Yarn 1.22.22
-- Bash, `jq`, and `zip` for browser extension builds
-
-### Run locally
-
-Clone the repository and switch to the development branch:
+需要 Node.js 22.12 以上、Yarn 1.22、`jq` 和 `zip`。
 
 ```bash
-git clone https://github.com/medyo/hackertab.dev.git
-cd hackertab.dev
-git switch develop
+git clone https://github.com/Playground-by-Linus/ame-yuki-tab.git
+cd ame-yuki-tab
 yarn
+VITE_API_URL=https://api.hackertab.dev/ yarn build:chrome
 ```
 
-Create an `.env` file in the project root:
+1. 打開 `chrome://extensions`，開啟右上角的「開發人員模式」。
+2. 按「載入未封裝項目」，選擇 `dist/chrome` 資料夾。
+3. 開一個新分頁。
+
+`yarn build:chrome` 也會產生 `chrome_extension.zip`，可以搬到其他電腦解壓縮後載入。
+
+## 開發
+
+在專案根目錄建立 `.env`：
 
 ```dotenv
 VITE_API_URL=https://api.hackertab.dev/
 VITE_BUILD_TARGET=web
 ```
 
-Start the development server:
-
 ```bash
-yarn start
+yarn start         # 開發伺服器
+npx tsc --noEmit   # 型別檢查
 ```
 
-Open the URL printed in your terminal, typically `http://localhost:5173`.
+| 想改什麼 | 檔案 |
+| --- | --- |
+| 窗景的畫面與配色 | `src/features/window/scene/WindowScene.ts` |
+| 窗景出現的最小寬度 | `src/features/window/hooks/useWindowPanelVisible.ts` |
+| 搜尋列的引擎 | `src/config/SearchEngines.ts` |
+| 內建 RSS 與預設順序 | `src/config/defaultSources.ts` |
+| 介面配色 | `src/assets/variables.css` |
 
-### Optional integrations
+在 `src/config/defaultSources.ts` 加入新的 RSS 時，也要把網站加進 `public/base.manifest.json` 的 `host_permissions`，擴充功能才能直接讀取；沒有加的話會改由 Hackertab 的伺服器代為讀取。
 
-These environment variables configure authentication, analytics, and error reporting:
+## 資料從哪裡來
 
-```dotenv
-VITE_FIREBASE_API_KEY=
-VITE_AMPLITUDE_URL=
-VITE_AMPLITUDE_KEY=
-VITE_SENTRY_DSN=
-```
+Hacker News、GitHub 等內容仍由原作者的 Hackertab API（`api.hackertab.dev`）提供，不在這個 repo 裡。那個服務停止時，這些欄位會讀不到內容。
 
-Authentication features are unavailable without the authentication configuration.
+## 授權與致謝
 
-### Build
-
-**Web app**
-
-```bash
-yarn build:web
-```
-
-Output: `dist/web/`
-
-**Chrome extension**
-
-```bash
-yarn build:chrome
-```
-
-Output: `dist/chrome/` and `chrome_extension.zip`
-
-**Firefox extension**
-
-```bash
-yarn build:firefox
-```
-
-Output: `dist/firefox/`, `firefox_extension.zip`, and `source_code.zip`
-
-The browser-specific commands set the build target and platform automatically. For a generic extension build, set `VITE_BUILD_TARGET=extension` and `VITE_BUILD_PLATFORM` to `chrome` or `firefox`.
-
-## Contributing
-
-Help make Hackertab a better starting point for developers.
-
-Bug fixes, interface improvements, documentation updates, and source suggestions are welcome.
-
-- Start from the `develop` branch.
-- Keep changes focused and explain what they solve.
-- Run the relevant build and describe how you verified your changes.
-- Include before-and-after screenshots for interface changes.
-- Open an issue before starting a larger change.
-
-[Report a bug or suggest an improvement](https://github.com/medyo/hackertab.dev/issues). For bug reports, include your browser, reproduction steps, and expected behavior.
-
-## Support
-
-Questions or feedback? [Open an issue](https://github.com/medyo/hackertab.dev/issues) or email [hello@hackertab.dev](mailto:hello@hackertab.dev).
-
-[Privacy policy](https://www.hackertab.dev/privacy-policy) · [Terms and conditions](https://www.hackertab.dev/terms-and-conditions)
-
-## Maintainer
-
-Created and maintained by [@medyo](https://github.com/medyo).
-
-## License
-
-Licensed under [Apache 2.0](LICENSE).
+- 原始專案 [Hackertab](https://github.com/medyo/hackertab.dev) 由 [@medyo](https://github.com/medyo) 製作與維護，以 [Apache License 2.0](LICENSE) 授權；這個改作版沿用相同授權。
+- 字型 Zen Kaku Gothic New 與 Zen Old Mincho 以 SIL Open Font License 1.1 授權，全文在 [`public/licenses`](public/licenses)。

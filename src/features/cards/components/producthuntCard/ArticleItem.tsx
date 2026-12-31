@@ -1,6 +1,12 @@
 import { BiCommentDetail } from 'react-icons/bi'
 import { VscTriangleUp } from 'react-icons/vsc'
-import { CardItemWithActions, CardLink, CardMetaContainer, CardMetaItem, PostMetadata } from 'src/components/Elements'
+import {
+  CardItemWithActions,
+  CardLink,
+  CardMetaContainer,
+  CardMetaItem,
+  PostMetadata,
+} from 'src/components/Elements'
 import { Attributes } from 'src/lib/analytics'
 import { useUserPreferences } from 'src/stores/preferences'
 import { BaseItemPropsType, Product } from 'src/types'
@@ -35,12 +41,10 @@ const ArticleItem = ({ item, analyticsTag }: BaseItemPropsType<Product>) => {
             {listingMode === 'normal' && (
               <PostMetadata as="p">
                 <CardMetaItem noWrap icon={<BiCommentDetail />}>
-                  {item.comments_count || 0} comments
+                  {item.comments_count || 0} 則留言
                 </CardMetaItem>
                 {item.tags && item.tags.length > 0 ? (
-                  <CardMetaItem noWrap>
-                    {item.tags[0]}
-                  </CardMetaItem>
+                  <CardMetaItem noWrap>{item.tags[0]}</CardMetaItem>
                 ) : null}
               </PostMetadata>
             )}

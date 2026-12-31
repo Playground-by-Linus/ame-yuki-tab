@@ -18,7 +18,7 @@ export const SettingsField = ({
   return (
     <div
       className={clsx(
-        'flex flex-col items-start justify-between border-b border-card-divider py-2.5 md:flex-row md:items-center',
+        'flex flex-col items-start justify-between border-b border-card-divider py-4 md:flex-row md:items-center',
         className
       )}
     >

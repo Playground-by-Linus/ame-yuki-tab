@@ -14,7 +14,7 @@ import {
 import { Attributes } from 'src/lib/analytics'
 import { useUserPreferences } from 'src/stores/preferences'
 import { Article, BaseItemPropsType } from 'src/types'
-import { format } from 'timeago.js'
+import { formatTimeAgo } from 'src/utils/formatTimeAgo'
 
 const ArticleItem = ({ item, analyticsTag }: BaseItemPropsType<Article>) => {
   const { listingMode } = useUserPreferences()
@@ -45,7 +45,6 @@ const ArticleItem = ({ item, analyticsTag }: BaseItemPropsType<Article>) => {
             }}>
             {listingMode === 'compact' && (
               <CardCompactCounter
-                className="!text-[#fa481d]"
                 icon={<VscTriangleUp color="#fa481d" />}
                 value={item.points_count}
               />
@@ -57,14 +56,11 @@ const ArticleItem = ({ item, analyticsTag }: BaseItemPropsType<Article>) => {
           <PostMetadata>
             {listingMode === 'normal' && (
               <>
-                <CardMetaItem
-                  noWrap
-                  className="!text-[#fa481d]"
-                  icon={<VscTriangleUp color="#fa481d" />}>
-                  {item.points_count} upvotes
+                <CardMetaItem noWrap icon={<VscTriangleUp color="#fa481d" />}>
+                  {item.points_count} 票
                 </CardMetaItem>
                 <CardMetaItem noWrap icon={<MdAccessTime />}>
-                  {format(new Date(item.published_at))}
+                  {formatTimeAgo(new Date(item.published_at))}
                 </CardMetaItem>
                 <ClickableItem
                   link={item.canonical_url || item.url}
@@ -76,11 +72,13 @@ const ArticleItem = ({ item, analyticsTag }: BaseItemPropsType<Article>) => {
                     [Attributes.LINK]: item.canonical_url,
                     [Attributes.SOURCE]: analyticsTag,
                   }}>
-                  <BiCommentDetail className="mr-1.5 inline-block align-[-0.125em]" /> {item.comments_count}{' '}
-                  comments
+                  <BiCommentDetail className="mr-1.5 inline-block align-[-0.125em]" />{' '}
+                  {item.comments_count} 則留言
                 </ClickableItem>
                 {subReddit && (
-                  <CardMetaItem noWrap icon={<BsArrowReturnRight />}>{`r/${subReddit}`}</CardMetaItem>
+                  <CardMetaItem
+                    noWrap
+                    icon={<BsArrowReturnRight />}>{`r/${subReddit}`}</CardMetaItem>
                 )}
               </>
             )}

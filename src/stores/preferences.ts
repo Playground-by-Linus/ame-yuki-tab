@@ -1,3 +1,4 @@
+import { DEFAULT_CARDS, DEFAULT_RSS_SOURCES } from 'src/config/defaultSources'
 import { AI_PROMPT_ENGINES } from 'src/config/SearchEngines'
 import { Tag } from 'src/features/remoteConfig'
 import localStateStore from 'src/utils/LocalStateStorage'
@@ -70,30 +71,24 @@ export const useUserPreferences = create(
   persist<UserPreferencesState & UserPreferencesStoreActions>(
     (set, get) => ({
       userSelectedTags: [
-        {
-          value: 'javascript',
-          label: 'Javascript',
-        },
+        { value: 'artificial intelligence', label: 'Artificial Intelligence' },
+        { value: 'typescript', label: 'TypeScript' },
+        { value: 'python', label: 'Python' },
       ],
       occupation: null,
       activeUserTag: null,
       layout: 'cards',
       cardsSettings: {},
-      maxVisibleCards: 4,
-      theme: 'dark',
-      onboardingCompleted: false,
-      promptEngine: 'chatgpt',
+      maxVisibleCards: 3,
+      theme: 'system',
+      onboardingCompleted: true,
+      promptEngine: 'Google',
       promptEngines: [],
       listingMode: 'normal',
       openLinksNewTab: true,
       firstSeenDate: Date.now(),
-      cards: [
-        { id: 0, name: 'github', type: 'supported' },
-        { id: 1, name: 'hackernews', type: 'supported' },
-        { id: 2, name: 'ai', type: 'supported' },
-        { id: 3, name: 'producthunt', type: 'supported' },
-      ],
-      userCustomCards: [],
+      cards: DEFAULT_CARDS,
+      userCustomCards: DEFAULT_RSS_SOURCES,
       DNDDuration: 'never',
       showReadPosts: true,
       setLayout: (layout) => set({ layout }),
@@ -255,11 +250,16 @@ export const useUserPreferences = create(
     }),
     {
       name: 'preferences_storage',
-      version: 1,
+      version: 2,
       storage: createJSONStorage(() => localStateStore),
       migrate: (persistedState, version) => {
         const state = persistedState as unknown as UserPreferencesState &
           UserPreferencesStoreActions
+
+        // 第 1 版的預設是 Claude；升級後改用 Google，其他自選的引擎不變。
+        if (state.promptEngine === 'Claude') {
+          state.promptEngine = 'Google'
+        }
 
         if (version === 0) {
           const previousTags = Array.isArray(state.userSelectedTags)

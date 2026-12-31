@@ -112,8 +112,8 @@ export function ListComponent<T extends any>(props: ListComponentPropsType<T>) {
   if (items && filteredItems.length === 0) {
     return (
       <div className="m-auto flex w-full flex-col items-center gap-2 p-4 text-center text-base leading-6">
-        <b>✨ You're all caught up!</b>
-        <p>Check back later for fresh content.</p>
+        <b>都看完了</b>
+        <p>晚點再回來看新的內容。</p>
       </div>
     )
   }

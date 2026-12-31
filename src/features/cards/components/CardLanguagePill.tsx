@@ -15,7 +15,7 @@ export const CardLanguagePill = ({ source, fallbackTag, selectedTag }: CardLangu
 
   return (
     <CardHeaderPill
-      label={`Change ${source} language`}
+      label="切換主題"
       options={options}
       value={selectedTag.value}
       onSelect={(language) => setCardSettings(source, { ...cardSettings, language })}

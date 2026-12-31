@@ -1,13 +1,11 @@
-import { clsx } from 'clsx'
 import { lazy, Suspense, useEffect, useMemo, useState } from 'react'
 import { createPortal } from 'react-dom'
-import { HiSparkles } from 'react-icons/hi'
 import BeatLoader from 'react-spinners/BeatLoader'
 import ReactTooltip from 'react-tooltip'
 import { trackChangeLogOpen } from 'src/lib/analytics'
 import { getAppVersion } from 'src/utils/Os'
 import { getSafeHttpUrl } from 'src/utils/UrlUtils'
-import { format } from 'timeago.js'
+import { formatTimeAgo } from 'src/utils/formatTimeAgo'
 import { useGetVersions } from '../api/getVersions'
 import { useChangelogStore } from '../stores/changelog'
 import { isVersionLowerOrEqual } from '../utils/semver'
@@ -58,11 +56,11 @@ export const Changelog = () => {
               href={getSafeHttpUrl(item.html_url) || undefined}
               target="_blank"
               rel="noopener noreferrer"
-              className="cursor-pointer rounded-full bg-[var(--tooltip-accent-color)] px-2 py-0.5 text-sm font-bold text-white no-underline"
+              className="cursor-pointer rounded-full bg-[var(--tooltip-accent-color)] px-2 py-0.5 text-sm font-medium text-on-primary no-underline"
             >
               {item.name}
             </a>
-            <span className="text-xs">{format(new Date(item.published_at))}</span>
+            <span className="text-xs">{formatTimeAgo(new Date(item.published_at))}</span>
           </div>
           <div className="!px-4 text-[110%] leading-[26px] border-b border-[var(--tooltip-divider-color)]">
             <Suspense fallback={null}>
@@ -99,7 +97,7 @@ export const Changelog = () => {
                 <BeatLoader color={'#A9B2BD'} loading={isLoading} size={15} />
               </div>
             ) : isError || !versions.length ? (
-              <p className="text-center text-sm text-red-500">Failed to load the changelog</p>
+              <p className="text-center text-sm text-red-500">更新紀錄載入失敗</p>
             ) : (
               versionsMemo
             )}
@@ -109,17 +107,13 @@ export const Changelog = () => {
       )}
 
       <button
-        aria-label="Open changelog"
-        className={clsx(
-          'relative -left-1.5 -top-2.5 hidden h-5 w-auto cursor-pointer items-center justify-center rounded-full bg-gray-500 px-1 text-center text-xs lowercase text-white md:inline-flex',
-          !isChangelogRead() && 'bg-[var(--tooltip-accent-color)]'
-        )}
+        aria-label="開啟更新紀錄"
+        className="hidden h-8 cursor-pointer items-center gap-1.5 border-0 bg-transparent px-1 text-xs text-current opacity-75 hover:opacity-100 focus-visible:outline-2 focus-visible:outline-current md:inline-flex"
         data-for={tooltipId}
         data-tip
       >
-        <div className="flex flex-row items-center">
-          <HiSparkles className="w-4" /> {!isChangelogRead() && 'New'}
-        </div>
+        {getAppVersion()}
+        {!isChangelogRead() && <span className="size-1.5 rounded-full bg-current" />}
       </button>
     </>
   )

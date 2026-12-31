@@ -9,7 +9,7 @@ import { MemoizedCardHeader } from '../CardHeader'
 import { MemoizedCardSettings } from '../CardSettings'
 import ConferenceItem from './ConferenceItem'
 
-const GLOBAL_TAG = { label: 'Global', value: 'general' }
+const GLOBAL_TAG = { label: '全部', value: 'general' }
 export function ConferencesCard(props: CardPropsType) {
   const { meta } = props
   const { ref, isVisible } = useLazyListLoad()
@@ -60,7 +60,7 @@ export function ConferencesCard(props: CardPropsType) {
           language={language}
           sortOptions={[
             {
-              label: 'Upcoming',
+              label: '即將舉行',
               value: 'start_date',
             },
           ]}

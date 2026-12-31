@@ -7,7 +7,6 @@ type SearchBarProps = {
   iconStart?: React.ReactNode
   placeholder: string
   inputClassName?: string
-  withShadow?: boolean
   onSubmit?: (keyword: string) => void
   onChange?: (keyword: string) => void
 }
@@ -18,7 +17,6 @@ export const SearchBar = ({
   onChange,
   onSubmit,
   inputClassName,
-  withShadow = true,
 }: SearchBarProps) => {
   const keywordsInputRef = useRef<HTMLInputElement | null>(null)
 
@@ -49,11 +47,12 @@ export const SearchBar = ({
         name="keyword"
         onChange={(e) => onChange?.(e.target.value)}
         className={clsx(
-          'h-10 w-full rounded-full border border-card-border bg-card-header-bg pl-12 pr-8 text-text-primary outline-none placeholder:text-sm placeholder:text-text-primary/50',
-          withShadow && 'search-input-shadow',
+          'h-12 w-full rounded-none border-0 border-b border-current/35 bg-transparent pl-9 pr-2 text-base text-current outline-none transition-colors duration-200 placeholder:text-current placeholder:opacity-75 focus:border-current',
           inputClassName
         )}
         placeholder={placeholder}
+        aria-label={placeholder}
+        autoComplete="off"
       />
     </form>
   )

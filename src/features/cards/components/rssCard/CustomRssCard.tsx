@@ -11,7 +11,7 @@ import CardIcon from './CardIcon'
 const HeaderTitle = ({ title }: { title: string }) => {
   return (
     <>
-      <p className="m-0 max-w-44 overflow-hidden text-ellipsis whitespace-nowrap p-0"> {title} </p>
+      <p className="m-0 overflow-hidden text-ellipsis whitespace-nowrap p-0"> {title} </p>
     </>
   )
 }
@@ -19,7 +19,7 @@ const HeaderTitle = ({ title }: { title: string }) => {
 export function CustomRssCard(props: CardPropsType) {
   const { meta } = props
   const { ref, isVisible } = useLazyListLoad()
-  const { data = [], isLoading } = useRssFeed({
+  const { data, isLoading, isError } = useRssFeed({
     feedUrl: meta.feedUrl || '',
     config: {
       enabled: isVisible,
@@ -45,7 +45,12 @@ export function CustomRssCard(props: CardPropsType) {
           showLanguageFilter={false}
         />
       }>
-      <ListPostComponent items={data} isLoading={isLoading} renderItem={renderItem} />
+      <ListPostComponent
+        items={data}
+        error={isError ? '這個來源暫時讀不到，稍後會再試一次。' : undefined}
+        isLoading={isLoading}
+        renderItem={renderItem}
+      />
     </Card>
   )
 }

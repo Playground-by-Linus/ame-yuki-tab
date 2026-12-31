@@ -8,7 +8,7 @@ import { useLazyListLoad } from '../../hooks/useLazyListLoad'
 import { MemoizedCardSettings } from '../CardSettings'
 import ArticleItem from './ArticleItem'
 
-const GLOBAL_TAG = { label: 'Global', value: '' }
+const GLOBAL_TAG = { label: '全部', value: '' }
 
 export function GenericArticleCard(props: CardPropsType) {
   const { meta } = props

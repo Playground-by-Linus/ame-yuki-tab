@@ -12,7 +12,7 @@ import {
 import { Attributes } from 'src/lib/analytics'
 import { useUserPreferences } from 'src/stores/preferences'
 import { Article, BaseItemPropsType } from 'src/types'
-import { format } from 'timeago.js'
+import { formatTimeAgo } from 'src/utils/formatTimeAgo'
 
 const ArticleItem = (props: BaseItemPropsType<Article>) => {
   const { item, analyticsTag } = props
@@ -36,11 +36,7 @@ const ArticleItem = (props: BaseItemPropsType<Article>) => {
                 [Attributes.SOURCE]: analyticsTag,
               }}>
               {listingMode === 'compact' && (
-                <CardCompactCounter
-                  className="!text-[#f6682f]"
-                  icon={<VscTriangleUp color="#f6682f" />}
-                  value={item.points_count}
-                />
+                <CardCompactCounter icon={<VscTriangleUp />} value={item.points_count} />
               )}
 
               <span>{item.title}</span>
@@ -48,17 +44,14 @@ const ArticleItem = (props: BaseItemPropsType<Article>) => {
           </p>
           {listingMode === 'normal' && (
             <PostMetadata>
-              <CardMetaItem
-                noWrap
-                className="!text-[#f6682f]"
-                icon={<VscTriangleUp color="#f6682f" />}>
-                {item.points_count} points
+              <CardMetaItem noWrap icon={<VscTriangleUp />}>
+                {item.points_count} 分
               </CardMetaItem>
               <CardMetaItem
                 noWrap
                 title={new Date(item.published_at).toUTCString()}
                 icon={<MdAccessTime />}>
-                {format(new Date(item.published_at))}
+                {formatTimeAgo(new Date(item.published_at))}
               </CardMetaItem>
               <ClickableItem
                 link={item.canonical_url || 'https://news.ycombinator.com/'}
@@ -67,11 +60,11 @@ const ArticleItem = (props: BaseItemPropsType<Article>) => {
                   [Attributes.POINTS]: item.comments_count,
                   [Attributes.TRIGERED_FROM]: 'card',
                   [Attributes.TITLE]: `${item.title} comments`,
-                    [Attributes.LINK]: item.canonical_url,
-                    [Attributes.SOURCE]: analyticsTag,
-                  }}>
-                <BiCommentDetail className="mr-1.5 inline-block align-[-0.125em]" /> {item.comments_count}{' '}
-                comments
+                  [Attributes.LINK]: item.canonical_url,
+                  [Attributes.SOURCE]: analyticsTag,
+                }}>
+                <BiCommentDetail className="mr-1.5 inline-block align-[-0.125em]" />{' '}
+                {item.comments_count} 則留言
               </ClickableItem>
             </PostMetadata>
           )}

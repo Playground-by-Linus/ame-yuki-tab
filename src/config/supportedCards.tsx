@@ -44,7 +44,7 @@ export const SUPPORTED_CARDS: SupportedCardType[] = [
     value: 'openai',
     category: 'company-blogs',
     analyticsTag: 'openai',
-    label: 'OpenAI News',
+    label: 'OpenAI',
     component: GenericArticleCard,
     icon: <SiOpenai className="text-source-icon" />,
     link: 'https://openai.com/news/',
@@ -167,7 +167,10 @@ export const SUPPORTED_CARDS: SupportedCardType[] = [
     label: 'Dropbox Tech Blog',
     component: GenericArticleCard,
     icon: (
-      <CardIcon alt="Dropbox" url="https://dropbox.tech/cms/content/dam/dropbox/aem/favicon32.ico" />
+      <CardIcon
+        alt="Dropbox"
+        url="https://dropbox.tech/cms/content/dam/dropbox/aem/favicon32.ico"
+      />
     ),
     link: 'https://dropbox.tech/',
     type: 'supported',
@@ -275,7 +278,7 @@ export const SUPPORTED_CARDS: SupportedCardType[] = [
   {
     value: 'github',
     analyticsTag: 'github',
-    label: 'Github repositories',
+    label: 'GitHub 專案',
     component: GithubCard,
     icon: <SiGithub className="text-source-icon" />,
     link: 'https://github.com/',
@@ -285,7 +288,7 @@ export const SUPPORTED_CARDS: SupportedCardType[] = [
     value: 'hackernews',
     icon: <SiYcombinator color="#FB6720" />,
     analyticsTag: 'hackernews',
-    label: 'Hackernews',
+    label: 'Hacker News',
     component: HackernewsCard,
     link: 'https://news.ycombinator.com/',
     type: 'supported',
@@ -294,7 +297,7 @@ export const SUPPORTED_CARDS: SupportedCardType[] = [
     value: 'conferences',
     icon: <HiTicket color="#4EC8AF" />,
     analyticsTag: 'events',
-    label: 'Upcoming events',
+    label: '近期活動',
     component: ConferencesCard,
     link: 'https://confs.tech/',
     type: 'supported',
@@ -303,7 +306,7 @@ export const SUPPORTED_CARDS: SupportedCardType[] = [
     value: 'devto',
     icon: <FaDev className="text-source-icon" />,
     analyticsTag: 'devto',
-    label: 'DevTo',
+    label: 'DEV',
     component: DevtoCard,
     link: 'https://dev.to/',
     type: 'supported',
@@ -375,7 +378,7 @@ export const SUPPORTED_CARDS: SupportedCardType[] = [
     value: 'ai',
     icon: <HiSparkles color="#F1D247" />,
     analyticsTag: 'ai',
-    label: 'Powered by AI',
+    label: 'AI 推薦',
     component: AICard,
     type: 'supported',
     link: 'https://hackertab.dev/',

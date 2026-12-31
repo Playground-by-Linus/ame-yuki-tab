@@ -10,7 +10,7 @@ import {
 import { Attributes } from 'src/lib/analytics'
 import { useUserPreferences } from 'src/stores/preferences'
 import { Article, BaseItemPropsType } from 'src/types'
-import { format } from 'timeago.js'
+import { formatTimeAgo } from 'src/utils/formatTimeAgo'
 import {
   getNewsletterContentType,
   getNewsletterDigest,
@@ -18,9 +18,9 @@ import {
 } from './newsletterMetadata'
 
 const CONTENT_TYPES: Record<NewsletterContentType, { label: string; icon: React.ReactNode }> = {
-  article: { label: 'Article', icon: <HiDocumentText /> },
-  tool: { label: 'Tool', icon: <HiCode /> },
-  video: { label: 'Video', icon: <HiPlay /> },
+  article: { label: '文章', icon: <HiDocumentText /> },
+  tool: { label: '工具', icon: <HiCode /> },
+  video: { label: '影片', icon: <HiPlay /> },
 }
 
 export const NewsletterItem = ({ item, analyticsTag }: BaseItemPropsType<Article>) => {
@@ -54,7 +54,7 @@ export const NewsletterItem = ({ item, analyticsTag }: BaseItemPropsType<Article
             </CardMetaItem>
             {digest?.number && (
               <CardMetaItem noWrap icon={<HiMail />}>
-                {`Digest #${digest.number}`}
+                {`第 ${digest.number} 期`}
               </CardMetaItem>
             )}
             {listingMode === 'normal' && (
@@ -63,7 +63,7 @@ export const NewsletterItem = ({ item, analyticsTag }: BaseItemPropsType<Article
                 title={new Date(item.published_at).toUTCString()}
                 icon={<MdAccessTime />}
               >
-                {format(new Date(item.published_at))}
+                {formatTimeAgo(new Date(item.published_at))}
               </CardMetaItem>
             )}
           </PostMetadata>

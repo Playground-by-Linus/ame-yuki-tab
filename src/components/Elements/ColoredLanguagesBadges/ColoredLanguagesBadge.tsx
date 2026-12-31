@@ -73,10 +73,10 @@ export const ColoredLanguagesBadge = ({ languages }: { languages: string[] }) =>
           key={JSON.stringify(tags)}
           className="group/tags contents [&::details-content]:contents">
           <summary
-            aria-label={`Show or hide ${remaining} more ${remaining === 1 ? 'tag' : 'tags'}`}
+            aria-label={`顯示或收合另外 ${remaining} 個標籤`}
             className="order-1 inline-flex cursor-pointer list-none rounded text-text-secondary hover:text-text-primary focus-visible:outline-2 focus-visible:outline-offset-2 group-open/tags:order-2 [&::-webkit-details-marker]:hidden">
             <span className="group-open/tags:hidden">+{remaining}</span>
-            <span className="hidden group-open/tags:inline">Show less</span>
+            <span className="hidden group-open/tags:inline">收合</span>
           </summary>
           {tags.slice(3).map((language, index) => renderTag(language, index, true))}
         </details>

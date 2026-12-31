@@ -2,7 +2,7 @@ import { MdAccessTime } from 'react-icons/md'
 import { CardItemWithActions, CardLink, PostMetadata, CardMetaItem } from 'src/components/Elements'
 import { Attributes } from 'src/lib/analytics'
 import { Article, BaseItemPropsType } from 'src/types'
-import { format } from 'timeago.js'
+import { formatTimeAgo } from 'src/utils/formatTimeAgo'
 
 const ArticleItem = (props: BaseItemPropsType<Article>) => {
   const { item, selectedTag, analyticsTag } = props
@@ -29,7 +29,9 @@ const ArticleItem = (props: BaseItemPropsType<Article>) => {
           </CardLink>
           <>
             <PostMetadata as="p" layout="block">
-              <CardMetaItem icon={<MdAccessTime />}>{format(new Date(item.published_at))}</CardMetaItem>
+              <CardMetaItem icon={<MdAccessTime />}>
+                {formatTimeAgo(new Date(item.published_at))}
+              </CardMetaItem>
             </PostMetadata>
             {/* <p className="mt-2 m-0 flex flex-row flex-wrap items-center">
               <ColoredLanguagesBadge languages={item.tags.slice(0, 4)} />

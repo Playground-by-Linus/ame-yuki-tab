@@ -40,7 +40,7 @@ export const Modal = ({ showModal, className, header, onClose, children }: Modal
             type="button"
             className="-mr-2 -mt-2 inline-flex size-11 shrink-0 cursor-pointer items-center justify-center rounded-full border-0 bg-transparent text-text-primary hover:opacity-70 focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary"
             onClick={() => onClose()}
-            aria-label="Close dialog"
+            aria-label="關閉視窗"
           >
             <VscClose size="24" />
           </button>

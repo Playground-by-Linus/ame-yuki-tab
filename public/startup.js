@@ -10,9 +10,10 @@ function isDNDModeActive(DNDDuration) {
     return false
   }
 }
+var theme = 'system'
 try {
   var state = JSON.parse(localStorage.preferences_storage).state
-  var theme = state.theme || 'dark'
+  theme = state.theme || 'system'
   document.documentElement.classList.add(theme)
 
   var DNDDuration = state.DNDDuration || 'never'
@@ -20,3 +21,8 @@ try {
     document.documentElement.classList.add('dndState')
   }
 } catch (e) {}
+
+if (theme === 'system') {
+  theme = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'
+}
+document.documentElement.dataset.theme = theme

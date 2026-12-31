@@ -11,7 +11,7 @@ import { MemoizedCardHeader } from '../CardHeader'
 import { MemoizedCardSettings } from '../CardSettings'
 import ArticleItem from './ArticleItem'
 
-const GLOBAL_TAG = { label: 'Global', value: 'programming' }
+const GLOBAL_TAG = { label: '全部', value: 'programming' }
 
 export function DevtoCard(props: CardPropsType) {
   const { meta } = props
@@ -65,12 +65,12 @@ export function DevtoCard(props: CardPropsType) {
           sortOptions={(defaults) => [
             ...defaults,
             {
-              label: 'Reactions',
+              label: '回應數',
               value: 'points_count',
               icon: <AiOutlineLike />,
             },
             {
-              label: 'Comments',
+              label: '留言數',
               value: 'comments_count',
               icon: <BiCommentDetail />,
             },

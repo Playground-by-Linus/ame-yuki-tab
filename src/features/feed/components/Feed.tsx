@@ -7,9 +7,8 @@ import { useGetFeed } from '../api/getFeed'
 import { FeedItem } from './feedItems/FeedItem'
 
 const FEED_LAYOUT_CLASS =
-  'grid grid-cols-1 gap-4 ml-[1%] pr-[1%] [scroll-margin-top:12px] md:grid-cols-2 lg:grid-cols-3 [&>*]:box-border [&>*]:max-w-full [&>*]:overflow-hidden'
-const FEED_ITEM_CLASS =
-  'flex w-full flex-col rounded-[10px] border border-card-border bg-card-bg shadow-[var(--feed-card-shadow)] transition-all duration-200 ease-in-out hover:scale-[1.01] hover:opacity-90'
+  'grid grid-cols-1 gap-x-10 gap-y-8 px-4 pb-10 md:px-10 [scroll-margin-top:12px] md:grid-cols-2 lg:grid-cols-3 [&>*]:box-border [&>*]:max-w-full [&>*]:overflow-hidden'
+const FEED_ITEM_CLASS = 'flex w-full flex-col'
 
 export const Feed = () => {
   const { userSelectedTags, activeUserTag } = useUserPreferences()
@@ -98,7 +97,7 @@ export const Feed = () => {
           <PropagateLoader color={'#A9B2BD'} loading={true} size={8} />
         </div>
       )}
-      {isFetchingNextPage && isError && <div>Error while loading more pages</div>}
+      {isFetchingNextPage && isError && <div>載入更多內容時失敗</div>}
     </div>
   )
 }

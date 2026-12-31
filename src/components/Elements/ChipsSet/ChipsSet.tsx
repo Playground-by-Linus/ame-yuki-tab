@@ -30,9 +30,6 @@ const Chip = ({ option, onSelect, onRemove, active = false, isAlternativeColor }
           ),
           style: {
             ...((option.icon as ReactElement<any>).props.style || {}),
-            ...(!(option.icon as ReactElement<any>).props.color && {
-              color: 'var(--tag-background-color)',
-            }),
           },
         })
       : option.icon
@@ -41,14 +38,14 @@ const Chip = ({ option, onSelect, onRemove, active = false, isAlternativeColor }
   return (
     <div
       className={clsx(
-        'flex items-stretch justify-between rounded-full border border-transparent font-medium',
+        'flex items-stretch justify-between rounded-lg border border-transparent',
         'hover:brightness-95',
         chipBackgroundClass
       )}>
       <button
         type="button"
         className={clsx(
-          'flex flex-1 cursor-pointer items-center gap-2 rounded-full border-0 bg-transparent px-3 py-1.5 text-base font-medium leading-none [font-family:inherit]',
+          'flex flex-1 cursor-pointer items-center gap-2 rounded-lg border-0 bg-transparent px-3 py-2 text-sm leading-none [font-family:inherit]',
           {
             'pr-0': option.removeable && onRemove,
             [activeTextClass]: active,
@@ -57,7 +54,11 @@ const Chip = ({ option, onSelect, onRemove, active = false, isAlternativeColor }
         )}
         onClick={() => onSelect(option)}>
         {icon && (
-          <span className="inline-flex size-5 items-center justify-center overflow-hidden rounded-full bg-white p-0.5 text-black">
+          <span
+            className={clsx(
+              'inline-flex size-4 items-center justify-center overflow-hidden rounded-sm text-current',
+              active && '[&_svg]:!text-current'
+            )}>
             {icon}
           </span>
         )}
@@ -66,8 +67,8 @@ const Chip = ({ option, onSelect, onRemove, active = false, isAlternativeColor }
       {option.removeable && onRemove && (
         <button
           type="button"
-          aria-label={`Remove ${option.label}`}
-          title={`Remove ${option.label}`}
+          aria-label={`移除 ${option.label}`}
+          title={`移除 ${option.label}`}
           className="ml-auto inline-flex cursor-pointer items-center justify-center rounded-r-full border-0 bg-transparent py-1.5 pl-2 pr-3"
           onClick={() => onRemove(option)}>
           <IoIosClose

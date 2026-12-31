@@ -21,25 +21,25 @@ export const CardsNumberSettings = () => {
   }
 
   return (
-    <SettingsField title="Max number of cards to display">
+    <SettingsField title="一次顯示幾欄">
       <ChipsSet
         className={'m-0 alternative-color'}
         canSelectMultiple={false}
         options={[
           {
-            label: '3 cards',
+            label: '3 欄',
             value: '3',
           },
           {
-            label: '4 cards',
+            label: '4 欄',
             value: '4',
           },
           {
-            label: '5 cards',
+            label: '5 欄',
             value: '5',
           },
           {
-            label: '6 cards',
+            label: '6 欄',
             value: '6',
           },
         ]}
@@ -49,10 +49,7 @@ export const CardsNumberSettings = () => {
         }}
       />
 
-      <SettingsHint>
-        To ensure a seamless experience, we may adjust the selected number to align with the
-        resolution of your screen.
-      </SettingsHint>
+      <SettingsHint>螢幕較窄時，實際顯示的欄數會自動減少。</SettingsHint>
     </SettingsField>
   )
 }

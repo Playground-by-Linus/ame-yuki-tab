@@ -11,7 +11,7 @@ import { MemoizedCardHeader } from '../CardHeader'
 import { MemoizedCardSettings } from '../CardSettings'
 import ArticleItem from './ArticleItem'
 
-const GLOBAL_TAG = { label: 'Global', value: '' }
+const GLOBAL_TAG = { label: '全部', value: '' }
 
 export function RedditCard(props: CardPropsType) {
   const { meta } = props
@@ -67,7 +67,7 @@ export function RedditCard(props: CardPropsType) {
           sortOptions={(defaults) => [
             ...defaults,
             {
-              label: 'Upvotes',
+              label: '票數',
               value: 'points_count',
               icon: <VscTriangleUp />,
             },

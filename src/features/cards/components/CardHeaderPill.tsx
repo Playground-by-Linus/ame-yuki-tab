@@ -24,7 +24,7 @@ export const CardHeaderPill = ({
   const [menuProps, toggleMenu] = useMenuState({ transition: true })
   const { anchorProps, hoverProps } = useHover(menuProps.state, toggleMenu)
   const pillClassName = clsx(
-    'max-w-20 overflow-hidden text-ellipsis whitespace-nowrap rounded-full border border-tag-outline bg-chip-bg px-1.5 py-px text-sm',
+    'max-w-28 overflow-hidden text-ellipsis whitespace-nowrap border-0 bg-transparent p-0 text-sm font-normal text-text-secondary',
     className
   )
 
@@ -43,7 +43,7 @@ export const CardHeaderPill = ({
         aria-expanded={menuProps.state === 'open' || menuProps.state === 'opening'}
         className={clsx(
           pillClassName,
-          'cursor-pointer transition-colors hover:bg-card-focus focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary'
+          'cursor-pointer transition-colors underline decoration-card-border decoration-1 underline-offset-4 hover:text-text-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary'
         )}
         onKeyDown={(event) => {
           if (event.key === 'ArrowDown' || event.key === 'ArrowUp') {

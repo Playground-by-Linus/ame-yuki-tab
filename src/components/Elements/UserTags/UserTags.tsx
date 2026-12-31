@@ -1,6 +1,5 @@
 import { useMemo } from 'react'
-import { FaGlobe } from 'react-icons/fa'
-import { TiPlus } from 'react-icons/ti'
+import { FiPlus } from 'react-icons/fi'
 import { Link } from 'react-router-dom'
 import { useUserPreferences } from 'src/stores/preferences'
 import { useUiStore } from 'src/stores/ui'
@@ -25,7 +24,6 @@ export const UserTags = () => {
     const tags = userSelectedTags.map((tag) => ({
       label: tag.label,
       value: tag.value,
-      icon: undefined,
     }))
 
     if (tags.length === 0) {
@@ -34,22 +32,21 @@ export const UserTags = () => {
 
     return [
       {
-        label: 'All',
+        label: '全部',
         value: 'all',
-        icon: <FaGlobe />,
       },
       ...tags,
     ]
   }, [userSelectedTags])
 
   const tagClasses =
-    'inline-flex cursor-pointer items-center justify-center gap-2 rounded-full border border-tag-outline px-2 py-0.5 font-medium leading-none transition-colors'
+    'relative inline-flex h-10 cursor-pointer items-center border-0 bg-transparent p-0 text-sm transition-colors duration-150 hover:text-text-primary focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary'
 
   return (
     <div
       className={twMerge(
-        'order-4 hidden w-full flex-wrap gap-2 transition-all duration-300 ease-out md:order-none md:flex',
-        dndOverlayVisible && 'invisible translate-y-[5px] opacity-0'
+        'hidden flex-wrap items-center gap-x-6 transition-[opacity,visibility] duration-300 md:flex',
+        dndOverlayVisible && 'invisible opacity-0'
       )}
     >
       {tagsList.map((tag) => (
@@ -58,24 +55,21 @@ export const UserTags = () => {
           className={twMerge(
             tagClasses,
             selectedTag === tag.value
-              ? 'bg-chip-active-bg text-chip-active-fg'
-              : 'bg-tag-bg text-tag-fg hover:bg-chip-active-bg hover:text-chip-active-fg'
+              ? 'text-text-primary after:absolute after:inset-x-0 after:bottom-1.5 after:h-0.5 after:bg-primary'
+              : 'text-text-secondary'
           )}
           aria-pressed={selectedTag === tag.value}
           onClick={() => setActiveUserTag(tag.value === 'all' ? null : tag.value)}
         >
-          {tag.icon} {tag.label}
+          {tag.label}
         </button>
       ))}
       <Link
         to="/settings/topics"
-        className={twMerge(
-          tagClasses,
-          'bg-tag-bg text-tag-fg hover:bg-chip-active-bg hover:text-chip-active-fg'
-        )}
-        aria-label="Open settings"
+        className={twMerge(tagClasses, 'text-base text-text-secondary')}
+        aria-label="編輯主題"
       >
-        <TiPlus className="text-white" />
+        <FiPlus />
       </Link>
     </div>
   )

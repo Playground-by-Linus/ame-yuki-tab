@@ -25,7 +25,7 @@ export const PostMetadata = ({
     <div
       tabIndex={0}
       role="group"
-      aria-label="Post metadata and actions"
+      aria-label="文章資訊與操作"
       className="post-metadata relative grid min-w-0 rounded focus-visible:outline-2 focus-visible:outline-offset-2">
       <div className="flex min-h-11 min-w-0 items-center [grid-area:1/1] [@media(hover:hover)_and_(pointer:fine)]:min-h-7">
         <Component
@@ -38,8 +38,8 @@ export const PostMetadata = ({
         </Component>
         <button
           type="button"
-          aria-label="Show post actions"
-          title="Show post actions"
+          aria-label="顯示操作"
+          title="顯示操作"
           className="inline-flex size-11 shrink-0 items-center justify-center rounded text-lg text-card-action-fg hover:bg-card-action-bg focus-visible:outline-2 focus-visible:outline-offset-2 group-data-[actions-open=true]/card-row:invisible group-has-[:focus-visible]/card-row:invisible [@media(hover:hover)_and_(pointer:fine)]:hidden"
           onClick={() => actions.setTouchOpen(true)}>
           <BiDotsHorizontalRounded />

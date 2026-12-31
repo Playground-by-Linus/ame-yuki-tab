@@ -9,12 +9,12 @@ import LobstersIcon from 'src/assets/icon_lobsters.png'
 const SOURCE_MAP: Record<string, React.ReactNode> = {
   producthunt: (
     <>
-      <SiProducthunt color="#D65736" /> Product hunt
+      <SiProducthunt color="#D65736" /> Product Hunt
     </>
   ),
   github: (
     <>
-      <SiGithub className="text-source-icon" /> Github
+      <SiGithub className="text-source-icon" /> GitHub
     </>
   ),
   reddit: (
@@ -29,7 +29,7 @@ const SOURCE_MAP: Record<string, React.ReactNode> = {
   ),
   devto: (
     <>
-      <FaDev className="text-source-icon" /> Dev.to
+      <FaDev className="text-source-icon" /> DEV
     </>
   ),
   hashnode: (
@@ -39,7 +39,7 @@ const SOURCE_MAP: Record<string, React.ReactNode> = {
   ),
   hackernews: (
     <>
-      <SiYcombinator color="#FB6720" /> Hackernews
+      <SiYcombinator color="#FB6720" /> Hacker News
     </>
   ),
   lobsters: (

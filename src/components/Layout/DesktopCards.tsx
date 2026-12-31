@@ -48,12 +48,14 @@ const SortableItem = ({ id, card, withAds }: SortableItemProps) => {
       <Suspense fallback={<CardPlaceholder />}>
         <Component
           meta={card}
-          className={clsx(isDragging && 'rotate-3 opacity-50')}
+          className={clsx(isDragging && 'opacity-50')}
           withAds={withAds}
           knob={
             <DesktopBreakpoint>
               <button
-                className="absolute left-0 top-0 hidden h-full w-12 cursor-grab items-center justify-center border-0 bg-transparent p-0 text-2xl text-[#96a2ae] opacity-0 transition-opacity duration-200 group-hover/card-header:flex group-hover/card-header:opacity-100 focus-visible:flex focus-visible:opacity-100"
+                aria-label="拖曳調整順序"
+                title="拖曳調整順序"
+                className="flex size-8 cursor-grab items-center justify-center border-0 bg-transparent p-0 text-xl hover:text-text-primary focus-visible:outline-2 focus-visible:outline-primary"
                 {...attributes}
                 {...listeners}
               >
@@ -139,7 +141,7 @@ export const DesktopCards = ({
       ref={setCardsContainer}
       data-cards-container="true"
       className={clsx(
-        'cards-track relative box-border flex h-full flex-1 flex-nowrap gap-[var(--cards-gap)] overflow-x-auto overflow-y-hidden pt-5 md:pb-5 [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden',
+        'cards-track relative box-border flex h-full flex-1 flex-nowrap gap-[var(--cards-gap)] overflow-x-auto overflow-y-hidden px-4 pt-2 md:scroll-px-10 md:px-10 [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden',
         isDragging ? '[scroll-snap-type:none]' : '[scroll-snap-type:x_mandatory]'
       )}
     >
