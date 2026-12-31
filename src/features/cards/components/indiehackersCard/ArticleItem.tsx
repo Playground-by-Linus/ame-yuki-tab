@@ -12,7 +12,7 @@ import {
 import { Attributes } from 'src/lib/analytics'
 import { useUserPreferences } from 'src/stores/preferences'
 import { Article, BaseItemPropsType } from 'src/types'
-import { format } from 'timeago.js'
+import { formatTimeAgo } from 'src/utils/formatTimeAgo'
 
 export const ArticleItem = (props: BaseItemPropsType<Article>) => {
   const { item, analyticsTag } = props
@@ -38,7 +38,6 @@ export const ArticleItem = (props: BaseItemPropsType<Article>) => {
               }}>
               {listingMode === 'compact' && (
                 <CardCompactCounter
-                  className="!text-[#4799eb]"
                   icon={<VscTriangleUp color="#4799eb" />}
                   value={item.points_count}
                 />
@@ -49,17 +48,14 @@ export const ArticleItem = (props: BaseItemPropsType<Article>) => {
           </p>
           {listingMode === 'normal' && (
             <PostMetadata>
-              <CardMetaItem
-                noWrap
-                className="!text-[#4799eb]"
-                icon={<FaChevronUp color="#4799eb" />}>
-                {item.points_count} points
+              <CardMetaItem noWrap icon={<FaChevronUp color="#4799eb" />}>
+                {item.points_count} 分
               </CardMetaItem>
               <CardMetaItem noWrap icon={<MdAccessTime />}>
-                {format(new Date(item.published_at))}
+                {formatTimeAgo(new Date(item.published_at))}
               </CardMetaItem>
               <CardMetaItem noWrap icon={<BiCommentDetail />}>
-                {item.comments_count} comments
+                {item.comments_count} 則留言
               </CardMetaItem>
             </PostMetadata>
           )}

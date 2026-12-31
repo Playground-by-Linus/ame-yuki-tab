@@ -26,7 +26,7 @@ const ConferencesItem = ({ item, analyticsTag }: BaseItemPropsType<Conference>) 
     if (item.online) {
       return {
         icon: '🌐',
-        label: 'Online',
+        label: '線上',
       }
     }
     if (item.country) {
@@ -44,31 +44,31 @@ const ConferencesItem = ({ item, analyticsTag }: BaseItemPropsType<Conference>) 
       return ''
     }
     const monthNames = [
-      'January',
-      'February',
-      'March',
-      'April',
-      'May',
-      'June',
-      'July',
-      'August',
-      'September',
-      'October',
-      'November',
-      'December',
+      '1月',
+      '2月',
+      '3月',
+      '4月',
+      '5月',
+      '6月',
+      '7月',
+      '8月',
+      '9月',
+      '10月',
+      '11月',
+      '12月',
     ]
     const startDate = new Date(item.start_date)
     const startMnth = monthNames[startDate.getMonth()]
-    let value = `${startMnth} ${('0' + startDate.getDate()).slice(-2)}`
+    let value = `${startMnth}${startDate.getDate()}日`
     if (!item.end_date || item.end_date === item.start_date) {
       return value
     }
     const endDate = new Date(item.end_date)
-    let endValue = ('0' + endDate.getDate()).slice(-2)
+    let endValue = `${endDate.getDate()}日`
     if (endDate.getMonth() !== startDate.getMonth()) {
-      endValue = `${monthNames[endDate.getMonth()]} ${endValue}`
+      endValue = `${monthNames[endDate.getMonth()]}${endValue}`
     }
-    return `${value} - ${endValue}`
+    return `${value}至${endValue}`
   }, [item.start_date, item.end_date])
 
   const differenceInDays = useMemo(() => {
@@ -100,12 +100,12 @@ const ConferencesItem = ({ item, analyticsTag }: BaseItemPropsType<Conference>) 
               title: `${item.title}, ${conferenceLocation?.label || ''}`,
               startDate,
               endDate,
-              description: `Find out more at ${item.url}.\nThis event was added via Hackertab.dev`,
+              description: `詳情：${item.url}\n由 Hackertab 加入`,
               location: location,
             })
           }}
         >
-          <Logo className="mr-1.5 inline-block size-4 rounded align-sub" /> Add to {name}
+          <Logo className="mr-1.5 inline-block size-4 rounded align-sub" /> 加到 {name}
         </MenuItem>
       )
     })
@@ -118,11 +118,16 @@ const ConferencesItem = ({ item, analyticsTag }: BaseItemPropsType<Conference>) 
       showBookmarkAction={false}
       customActions={[
         {
-          label: 'Add to Calendar',
+          label: '加入行事曆',
           Component: ({ onOpenChange }) => (
             <Menu
               menuButton={
-                <button type="button" className={POST_ACTION_BUTTON_CLASS} aria-label="Add to calendar" title="Add to calendar">
+                <button
+                  type="button"
+                  className={POST_ACTION_BUTTON_CLASS}
+                  aria-label="加入行事曆"
+                  title="加入行事曆"
+                >
                   <LiaCalendarPlus />
                 </button>
               }
@@ -151,8 +156,8 @@ const ConferencesItem = ({ item, analyticsTag }: BaseItemPropsType<Conference>) 
           >
             <div>
               {differenceInDays < 0 && (
-                <span className="mr-1 inline-flex h-5 items-center justify-center rounded-full bg-[#dd5353] px-1.5 text-xs lowercase text-white">
-                  Ended
+                <span className="mr-1 inline-flex h-5 items-center justify-center rounded border border-card-border px-1.5 text-xs text-text-secondary">
+                  已結束
                 </span>
               )}{' '}
               <span className="mr-1.5 inline-block align-[-0.125em] text-[#99a2ac]">
@@ -169,9 +174,9 @@ const ConferencesItem = ({ item, analyticsTag }: BaseItemPropsType<Conference>) 
                 </CardMetaItem>
                 <CardMetaItem noWrap icon={<MdAccessTime />}>
                   {differenceInDays > 0
-                    ? `In ${differenceInDays} days, ${conferenceDate}`
+                    ? `${differenceInDays} 天後，${conferenceDate}`
                     : differenceInDays === 0
-                    ? `Ongoing, ${conferenceDate}`
+                    ? `今天開始，${conferenceDate}`
                     : `${conferenceDate}`}
                 </CardMetaItem>
               </PostMetadata>

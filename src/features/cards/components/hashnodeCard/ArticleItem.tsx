@@ -12,7 +12,7 @@ import {
 import { MdAccessTime } from 'react-icons/md'
 import { useUserPreferences } from 'src/stores/preferences'
 import { Article, BaseItemPropsType } from 'src/types'
-import { format } from 'timeago.js'
+import { formatTimeAgo } from 'src/utils/formatTimeAgo'
 
 import { AiTwotoneHeart } from 'react-icons/ai'
 import { Attributes } from 'src/lib/analytics'
@@ -47,9 +47,15 @@ const ArticleItem = (props: BaseItemPropsType<Article>) => {
           {listingMode === 'normal' && (
             <>
               <PostMetadata as="p" layout="block">
-                <CardMetaItem icon={<MdAccessTime />}>{format(new Date(item.published_at))}</CardMetaItem>
-                <CardMetaItem icon={<BiCommentDetail />}>{item.comments_count || 0} comments</CardMetaItem>
-                <CardMetaItem icon={<AiTwotoneHeart />}>{item.points_count || 0} reactions</CardMetaItem>
+                <CardMetaItem icon={<MdAccessTime />}>
+                  {formatTimeAgo(new Date(item.published_at))}
+                </CardMetaItem>
+                <CardMetaItem icon={<BiCommentDetail />}>
+                  {item.comments_count || 0} 則留言
+                </CardMetaItem>
+                <CardMetaItem icon={<AiTwotoneHeart />}>
+                  {item.points_count || 0} 個回應
+                </CardMetaItem>
               </PostMetadata>
               {item.tags?.length > 0 && (
                 <CardMetaContainer className="post-tags">

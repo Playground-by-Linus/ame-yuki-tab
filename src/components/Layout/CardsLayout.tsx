@@ -37,7 +37,7 @@ export const CardsLayout = () => {
       <MobileBreakpoint>
         <div
           data-cards-container="true"
-          className="cards-track relative box-border flex min-h-0 flex-1 flex-nowrap gap-[var(--cards-gap)] overflow-y-hidden pt-2 [scroll-snap-type:x_mandatory] [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+          className="cards-track relative box-border flex min-h-0 flex-1 flex-nowrap gap-[var(--cards-gap)] overflow-y-hidden [scroll-snap-type:x_mandatory] [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
         >
           <div className="h-full" data-card-wrapper>
             {activeCard && <MobileCards selectedCard={activeCard} />}

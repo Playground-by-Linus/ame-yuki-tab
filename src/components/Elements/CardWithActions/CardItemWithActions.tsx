@@ -18,7 +18,7 @@ import { PostMetadata } from '../CardMeta'
 import { PostActionsContext } from './PostActionsContext'
 
 export const POST_ACTION_BUTTON_CLASS =
-  'inline-flex size-11 shrink-0 cursor-pointer items-center justify-center rounded-full border-0 bg-transparent p-0 text-lg text-card-action-fg transition-colors duration-150 hover:bg-card-focus hover:text-text-primary focus-visible:outline-2 focus-visible:-outline-offset-2 motion-reduce:transition-none [@media(hover:hover)_and_(pointer:fine)]:size-9'
+  'inline-flex size-11 shrink-0 cursor-pointer items-center justify-center rounded-none border-0 bg-transparent p-0 text-lg text-card-action-fg transition-colors duration-150 hover:bg-card-focus hover:text-text-primary focus-visible:outline-2 focus-visible:-outline-offset-2 motion-reduce:transition-none [@media(hover:hover)_and_(pointer:fine)]:size-8'
 
 type CardItemWithActionsProps = {
   item: {
@@ -119,25 +119,25 @@ export const CardItemWithActions = ({
   const onCopyClicked = useCallback(async () => {
     const link = getSafeHttpUrl(item.url)
     if (!link) {
-      showToast('Unable to copy this link', { variant: 'error' })
+      showToast('這個連結無法複製', { variant: 'error' })
       return
     }
 
     try {
       await navigator.clipboard.writeText(link)
     } catch {
-      showToast('Could not copy the link. Please try again.', { variant: 'error' })
+      showToast('連結沒有複製成功，請再試一次', { variant: 'error' })
       return
     }
 
     trackLinkCopy({ title: item.title, link, source })
-    showToast('Link copied to clipboard', { variant: 'success' })
+    showToast('已複製連結', { variant: 'success' })
   }, [item.title, item.url, source])
   const toolbar = (
     <div
       role="group"
-      aria-label="Post actions"
-      className="pointer-events-auto relative z-10 inline-flex w-max max-w-full min-w-0 items-center overflow-hidden rounded-full border border-card-action-fg/20 bg-card-action-bg/25 shadow-md inset-ring inset-ring-white/10 backdrop-blur-md backdrop-saturate-150">
+      aria-label="文章操作"
+      className="pointer-events-auto relative z-10 inline-flex w-max max-w-full min-w-0 items-center overflow-hidden rounded-lg border border-card-border bg-card-bg">
       <div className="app-scrollbar flex min-w-0 flex-1 items-center overflow-x-auto">
         {customActions?.map((action) => (
           <div key={action.label} className="shrink-0" title={action.label}>
@@ -154,8 +154,8 @@ export const CardItemWithActions = ({
               isBookmarked && 'bg-card-action-active-bg text-card-action-active-fg'
             )}
             onClick={onBookmarkClicked}
-            title={isBookmarked ? 'Remove bookmark' : 'Bookmark post'}
-            aria-label={isBookmarked ? 'Remove bookmark' : 'Bookmark post'}
+            title={isBookmarked ? '移除書籤' : '加入書籤'}
+            aria-label={isBookmarked ? '移除書籤' : '加入書籤'}
             aria-pressed={isBookmarked}>
             {isBookmarked ? <BiBookmarkMinus /> : <BiBookmarkPlus />}
           </button>
@@ -167,8 +167,8 @@ export const CardItemWithActions = ({
             isRead && 'bg-card-action-active-bg text-card-action-active-fg'
           )}
           onClick={onMarkAsReadClicked}
-          title={isRead ? 'Mark as unread' : 'Mark as read'}
-          aria-label={isRead ? 'Mark as unread' : 'Mark as read'}
+          title={isRead ? '標為未讀' : '標為已讀'}
+          aria-label={isRead ? '標為未讀' : '標為已讀'}
           aria-pressed={isRead}>
           <BiCheckDouble />
         </button>
@@ -176,8 +176,8 @@ export const CardItemWithActions = ({
           type="button"
           className={POST_ACTION_BUTTON_CLASS}
           onClick={onCopyClicked}
-          title="Copy link"
-          aria-label="Copy link">
+          title="複製連結"
+          aria-label="複製連結">
           <BiCopy />
         </button>
       </div>
@@ -188,8 +188,8 @@ export const CardItemWithActions = ({
           '[@media(hover:hover)_and_(pointer:fine)]:hidden'
         )}
         onClick={() => setTouchOpen(false)}
-        title="Show post metadata"
-        aria-label="Show post metadata">
+        title="顯示文章資訊"
+        aria-label="顯示文章資訊">
         <BiX />
       </button>
     </div>
@@ -197,10 +197,11 @@ export const CardItemWithActions = ({
   return (
     <div
       key={item.id}
+      data-feed-row
       data-actions-open={touchOpen || actionMenuOpen || undefined}
       className={twMerge(
-        'group/card-row relative cursor-pointer snap-start border-b border-card-divider px-4 py-2 last:border-b-0 hover:bg-card-focus',
-        isRead && 'opacity-30',
+        'group/card-row relative cursor-pointer pb-3 pt-4',
+        isRead && 'opacity-45',
         containerClassName ? clsx(containerClassName) : ''
       )}>
       <PostActionsContext.Provider value={{ toolbar, setTouchOpen }}>

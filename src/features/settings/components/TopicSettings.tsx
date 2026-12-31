@@ -9,7 +9,7 @@ import BeatLoader from 'react-spinners/BeatLoader'
 import { Button, ChipsSet, SearchBar } from 'src/components/Elements'
 import { showToast } from 'src/components/Elements/Toast'
 import { SettingsContentLayout } from 'src/components/Layout/SettingsContentLayout/SettingsContentLayout'
-import { repository } from 'src/config'
+import { upstreamRepository } from 'src/config'
 import { Tag, useRemoteConfigStatus, useRemoteConfigStore } from 'src/features/remoteConfig'
 import { trackLanguageAdd, trackLanguageRemove } from 'src/lib/analytics'
 import { useUserPreferences } from 'src/stores/preferences'
@@ -26,6 +26,20 @@ const CATEGORY_TO_ICON: Record<string, React.ReactNode> = {
   security: <BsFillShieldLockFill />,
   blockchain: <SiBnbchain />,
 }
+
+const CATEGORY_LABELS: Record<string, string> = {
+  frontend: '前端',
+  backend: '後端',
+  fullstack: '全端',
+  mobile: '行動開發',
+  devops: 'DevOps',
+  ai: 'AI',
+  data: '資料',
+  security: '資安',
+  blockchain: '區塊鏈',
+  other: '其他',
+}
+
 export const TopicSettings = () => {
   const { userSelectedTags, occupation, followTag, unfollowTag } = useUserPreferences()
 
@@ -34,8 +48,10 @@ export const TopicSettings = () => {
   const { isLoading: isRemoteConfigLoading, isError: isRemoteConfigError } = useRemoteConfigStatus()
 
   const [searchKeyword, setSearchKeyword] = useState<string>('')
-  const suggestionIssueUrl = `${repository}/issues/new?title=${encodeURIComponent(
-    `Please add the following missing technology${searchKeyword.trim() ? `: ${searchKeyword.trim()}` : ''}`
+  const suggestionIssueUrl = `${upstreamRepository}/issues/new?title=${encodeURIComponent(
+    `Please add the following missing technology${
+      searchKeyword.trim() ? `: ${searchKeyword.trim()}` : ''
+    }`
   )}`
   const filteredTags = useMemo(() => {
     if (searchKeyword.trim() === '') {
@@ -75,20 +91,14 @@ export const TopicSettings = () => {
 
   return (
     <SettingsContentLayout
-      title="Followed Topics"
-      description={`Your feed will be tailored by following the technologies you are interested in.`}
+      title="主題"
+      description={`GitHub、DEV 這類來源會依主題篩選內容。`}
       actions={
         <Button
           startIcon={<FaGithub />}
           className="shrink-0 whitespace-nowrap"
-          onClick={() =>
-            window.open(
-              suggestionIssueUrl,
-              '_blank',
-              'noopener,noreferrer'
-            )
-          }>
-          Suggest a new topic
+          onClick={() => window.open(suggestionIssueUrl, '_blank', 'noopener,noreferrer')}>
+          建議新主題
         </Button>
       }>
       {userSelectedTags.length > 0 ? (
@@ -99,41 +109,38 @@ export const TopicSettings = () => {
           onRemove={(option) => {
             unfollowTag(option as Tag)
             trackLanguageRemove(option.value)
-            showToast(`Unfollowed ${option.label}`, { variant: 'info' })
+            showToast(`已移除 ${option.label}`, { variant: 'info' })
           }}
           onChange={(changes) => {
             if (changes.action == 'ADD') {
               followTag(changes.option as Tag)
               trackLanguageAdd(changes.option.value)
-              showToast(`Following ${changes.option.label}`, { variant: 'success' })
+              showToast(`已加入 ${changes.option.label}`, { variant: 'success' })
             } else {
               unfollowTag(changes.option as Tag)
               trackLanguageRemove(changes.option.value)
-              showToast(`Unfollowed ${changes.option.label}`, { variant: 'info' })
+              showToast(`已移除 ${changes.option.label}`, { variant: 'info' })
             }
           }}
         />
       ) : (
         <div>
           <p className="m-auto p-4 text-center text-base leading-6">
-            You are not following any topics yet. Start exploring below!
+            還沒有選主題，從下面挑幾個吧。
           </p>
         </div>
       )}
 
       <hr />
 
-      <SettingsSectionHeader
-        title="Explore new topics"
-        description="Explore and follow new topics to customize your feed further."
-      />
+      <SettingsSectionHeader title="更多主題" description="點一下就能加入或移除。" />
       {!hasRemoteConfig ? (
         <div className="flex min-h-40 flex-col items-center justify-center gap-3 text-center text-text-secondary">
           {isRemoteConfigLoading && <BeatLoader color={'#A9B2BD'} loading={true} size={12} />}
           {isRemoteConfigError && (
             <>
-              <p className="m-0 font-semibold text-text-primary">Could not load topics</p>
-              <p className="m-0 text-sm">Check your internet connection and reload the page.</p>
+              <p className="m-0 font-semibold text-text-primary">主題載入失敗</p>
+              <p className="m-0 text-sm">請檢查網路連線後重新整理。</p>
             </>
           )}
         </div>
@@ -141,9 +148,8 @@ export const TopicSettings = () => {
         <>
           <div>
             <SearchBar
-              iconStart={<IoMdSearch className="absolute left-4 h-5 w-5 text-text-secondary" />}
-              placeholder="Search by programming language, framework, or topic"
-              withShadow={false}
+              iconStart={<IoMdSearch className="absolute left-0 h-5 w-5 text-text-secondary" />}
+              placeholder="搜尋語言、框架或主題"
               onChange={(keyword) => {
                 setSearchKeyword(keyword)
               }}
@@ -153,17 +159,17 @@ export const TopicSettings = () => {
             {Object.keys(groupedTags).length == 0 ? (
               <div>
                 <p className="m-auto p-4 text-center text-base leading-6">
-                  No results found, try adjusting your search keyword.
+                  找不到，換個關鍵字試試看。
                   <br />
-                  If you think this technology is missing, feel free to{' '}
+                  如果少了某個主題，可以到原專案
                   <a
                     href={suggestionIssueUrl}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="font-bold underline underline-offset-2">
-                    open an issue
-                  </a>{' '}
-                  to suggest it.
+                    提出建議
+                  </a>
+                  。
                 </p>
               </div>
             ) : (
@@ -181,7 +187,7 @@ export const TopicSettings = () => {
                     <span className="inline-flex items-center text-base">
                       {CATEGORY_TO_ICON[category.toLowerCase()]}
                     </span>
-                    <span>{category}</span>
+                    <span>{CATEGORY_LABELS[category.toLowerCase()] || category}</span>
                     <span className="inline-flex items-center">
                       {expandedCategories.includes(category) ? (
                         <BsChevronUp className="text-xs" />
@@ -206,11 +212,11 @@ export const TopicSettings = () => {
                         if (changes.action == 'ADD') {
                           followTag(changes.option as Tag)
                           trackLanguageAdd(changes.option.value)
-                          showToast(`Following ${changes.option.label}`, { variant: 'success' })
+                          showToast(`已加入 ${changes.option.label}`, { variant: 'success' })
                         } else {
                           unfollowTag(changes.option as Tag)
                           trackLanguageRemove(changes.option.value)
-                          showToast(`Unfollowed ${changes.option.label}`, { variant: 'info' })
+                          showToast(`已移除 ${changes.option.label}`, { variant: 'info' })
                         }
                       }}
                     />

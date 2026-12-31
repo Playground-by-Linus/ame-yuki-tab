@@ -6,6 +6,7 @@ import { Button, CardLink, CircleButton } from 'src/components/Elements'
 import { SettingsContentLayout } from 'src/components/Layout/SettingsContentLayout'
 import { SUPPORTED_CARDS } from 'src/config/supportedCards'
 import { BookmarkedPost } from 'src/features/bookmarks'
+import CardIcon from 'src/features/cards/components/rssCard/CardIcon'
 import { Attributes, trackLinkUnBookmark } from 'src/lib/analytics'
 import { useBookmarks } from 'src/stores/bookmarks'
 import { useUserPreferences } from 'src/stores/preferences'
@@ -32,7 +33,7 @@ export const BookmarkItem = ({ item, appendRef = false }: BookmarkItemProps) => 
   const unBookmark = () => {
     unbookmarkPost(item)
     trackLinkUnBookmark(analyticsAttrs)
-    showToast('Link removed from the bookmarks', {
+    showToast('已從書籤移除', {
       variant: 'info',
     })
   }
@@ -52,7 +53,9 @@ export const BookmarkItem = ({ item, appendRef = false }: BookmarkItemProps) => 
                 {source.icon}
               </span>
             ) : (
-              <img className="size-4 shrink-0 object-contain" src={source.icon as string} alt="" />
+              <span className="inline-flex size-4 shrink-0">
+                <CardIcon url={source.icon as string} />
+              </span>
             )}
             <span>{source.label}</span>
           </div>
@@ -60,8 +63,8 @@ export const BookmarkItem = ({ item, appendRef = false }: BookmarkItemProps) => 
       </CardLink>
       <div className="ml-auto">
         <button
-          className="inline-flex h-10 w-10 cursor-pointer items-center justify-center rounded-full border-0 bg-button-bg text-xl text-button-fg"
-          aria-label="Remove from bookmarks"
+          className="inline-flex h-10 w-10 cursor-pointer items-center justify-center rounded-lg border-0 bg-transparent text-xl hover:bg-button-bg text-button-fg"
+          aria-label="從書籤移除"
           onClick={unBookmark}
         >
           <BiBookmarkMinus />
@@ -98,7 +101,7 @@ export const BookmarkSettings = () => {
         try {
           const importData: unknown = JSON.parse(String(reader.result))
           if (!Array.isArray(importData)) {
-            throw new Error('Bookmarks file must contain an array')
+            throw new Error('書籤檔格式不對')
           }
 
           const knownUrls = new Set(userBookmarks.map((bookmark) => bookmark.url))
@@ -119,11 +122,11 @@ export const BookmarkSettings = () => {
           }
 
           initState({ userBookmarks: [...userBookmarks, ...validatedData] })
-          showToast('Your bookmarks have been successfully imported', {
+          showToast('書籤已匯入', {
             variant: 'success',
           })
         } catch {
-          showToast('Could not import this bookmarks file', {
+          showToast('這個書籤檔無法匯入', {
             variant: 'error',
           })
         } finally {
@@ -137,8 +140,8 @@ export const BookmarkSettings = () => {
   return (
     <>
       <SettingsContentLayout
-        title="Bookmarks"
-        description="Find all your bookmarks here. You can remove a bookmark by clicking on the remove icon."
+        title="書籤"
+        description="你收起來的文章都在這裡，按右邊的圖示就能移除。"
         actions={
           <div className="flex items-center gap-2">
             <input
@@ -150,10 +153,9 @@ export const BookmarkSettings = () => {
               onChange={handleFileChange}
             />
             <Button onClick={importBookmarks}>
-              <RiFileUploadFill />
-              Import
+              <RiFileUploadFill /> 匯入
             </Button>
-            <CircleButton onClick={() => exportBookmarks()}>
+            <CircleButton label="匯出書籤" onClick={() => exportBookmarks()}>
               <RiFileDownloadFill />
             </CircleButton>
           </div>

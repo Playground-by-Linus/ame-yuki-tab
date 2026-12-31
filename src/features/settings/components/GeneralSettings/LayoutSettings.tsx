@@ -19,8 +19,8 @@ type LayoutOption = {
 }
 
 const Layouts: LayoutOption[] = [
-  { value: 'grid', label: 'AI Feed (Beta)', icon: <RiSparkling2Fill color="#F1D247" /> },
-  { value: 'cards', label: 'Cards', icon: <TfiLayoutColumn4Alt /> },
+  { value: 'grid', label: 'AI 推薦牆（測試版）', icon: <RiSparkling2Fill color="#F1D247" /> },
+  { value: 'cards', label: '分欄', icon: <TfiLayoutColumn4Alt /> },
 ]
 
 const selectStyles = {
@@ -97,7 +97,7 @@ export const LayoutSettings = () => {
   }
 
   return (
-    <SettingsField title="Layout Style">
+    <SettingsField title="版面">
       <SettingsFormRow>
         <div className="flex-1">
           <Select

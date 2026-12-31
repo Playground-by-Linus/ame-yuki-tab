@@ -13,11 +13,8 @@ export const SearchEngineSettings = () => {
 
   return (
     <SettingsContentLayout
-      title="AI Prompt Engine"
-      description={`
-     Select from top AI models, input your prompt, and get quick responses. 
-      You can also add a new ai model engine by providing its URL.
-    `}>
+      title="搜尋列"
+      description="選擇搜尋列要用 Google 搜尋，或把問題送到哪個 AI。也可以用網址加入其他服務。">
       <>
         <ChipsSet
           canSelectMultiple={false}
@@ -52,8 +49,8 @@ export const SearchEngineSettings = () => {
         <hr />
         <>
           <SettingsSectionHeader
-            title="Add new AI prompt Engine"
-            description="Can't find your favorite AI prompt engine? Add it here and it."
+            title="加入其他服務"
+            description="貼上查詢網址，問題會接在最後面。"
           />
           <AddSearchEngine />
         </>

@@ -22,11 +22,12 @@ export const SearchEngineBar = ({ className }: { className?: string }) => {
       className={className}
       iconStart={
         usedSearchEngine.default === false ? (
-          <HiSparkles className="absolute left-4 inline-flex h-5 w-5 items-center justify-center rounded-full bg-white p-0.5 text-tag-background" />
+          <HiSparkles className="absolute left-0 inline-flex h-5 w-5 items-center justify-center rounded-full bg-white p-0.5 text-[#262b2b]" />
         ) : (
           <img
-            className="absolute left-4 inline-flex h-5 w-5 items-center justify-center rounded-full bg-white p-0.5"
+            className="absolute left-0 inline-flex h-5 w-5 items-center justify-center rounded-full bg-white p-0.5"
             src={`/searchengine_logos/${usedSearchEngine.label.toLowerCase()}_logo.svg`}
+            alt=""
           />
         )
       }
@@ -37,7 +38,7 @@ export const SearchEngineBar = ({ className }: { className?: string }) => {
           window.open(destination, '_self')
         }
       }}
-      placeholder={`Ask ${usedSearchEngine.label}`}
+      placeholder={`問 ${usedSearchEngine.label}`}
     />
   )
 }

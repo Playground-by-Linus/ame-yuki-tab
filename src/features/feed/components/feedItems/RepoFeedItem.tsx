@@ -25,27 +25,32 @@ export const RepoFeedItem = (props: BaseItemPropsType<GithubFeedItemData>) => {
         source={analyticsTag}
         item={item}
         hasMetadata={listingMode === 'normal'}
-        containerClassName="flex-1 p-2"
+        containerClassName="flex-1"
         cardItem={
           <>
             <FeedItemHeader
               {...item}
               source="github"
               fallbackImage={
-                <div className="mb-3 flex w-full flex-col items-center justify-center gap-3 rounded border-b-[12px] border-b-green-600 bg-card-bg p-0 object-cover [aspect-ratio:16/9]">
-                  <img src={`https://github.com/${repoOwner}.png?size=128`} className="size-16 rounded" />
-                  <p className="m-0 p-0 text-center text-[1.4rem] text-card-header-fg">{item.title}</p>
+                <div className="mb-3 flex w-full flex-col items-center justify-center gap-3 rounded bg-card-bg p-0 object-cover [aspect-ratio:16/9]">
+                  <img
+                    src={`https://github.com/${repoOwner}.png?size=128`}
+                    className="size-16 rounded"
+                  />
+                  <p className="m-0 p-0 text-center text-[1.4rem] text-card-header-fg">
+                    {item.title}
+                  </p>
                   <p className="m-0 max-h-[3em] overflow-hidden px-3 text-center text-[0.9rem] leading-6 text-text-primary">
                     {item.description}
                   </p>
                   <div className="flex flex-row gap-2 text-sm">
                     <p className="m-0 p-0">
                       <VscStarFull className="inline-block align-[-0.125em]" />{' '}
-                      {numberWithCommas(item.stars || 0)} stars
+                      {numberWithCommas(item.stars || 0)} 星
                     </p>
                     <p className="m-0 p-0">
                       <VscRepoForked className="inline-block align-[-0.125em]" />{' '}
-                      {numberWithCommas(item?.forks || 0)} forks
+                      {numberWithCommas(item?.forks || 0)} 分支
                     </p>
                   </div>
                 </div>
@@ -60,16 +65,16 @@ export const RepoFeedItem = (props: BaseItemPropsType<GithubFeedItemData>) => {
                   </CardMetaItem>
                   {item.stars && (
                     <CardMetaItem noWrap icon={<VscStarFull />}>
-                      {numberWithCommas(item.stars || 0)} stars
+                      {numberWithCommas(item.stars || 0)} 星
                     </CardMetaItem>
                   )}
                   {item.stars_in_range && (
                     <CardMetaItem noWrap icon={<VscStarFull />}>
-                      {numberWithCommas(item.stars_in_range || 0)} stars today
+                      今天 +{numberWithCommas(item.stars_in_range || 0)}
                     </CardMetaItem>
                   )}
                   <CardMetaItem noWrap icon={<VscRepoForked />}>
-                    {numberWithCommas(item?.forks || 0)} forks
+                    {numberWithCommas(item?.forks || 0)} 分支
                   </CardMetaItem>
                 </PostMetadata>
                 {item.tags?.length > 0 && (

@@ -13,10 +13,10 @@ type DndOption = {
 }
 
 const DNDDurations: DndOption[] = [
-  { value: 15, label: 'For 15 minutes' },
-  { value: 30, label: 'For 30 minutes' },
-  { value: 60, label: 'For 1 hour' },
-  { value: 'always', label: 'Until you turn it off' },
+  { value: 15, label: '15 分鐘' },
+  { value: 30, label: '30 分鐘' },
+  { value: 60, label: '1 小時' },
+  { value: 'always', label: '直到我關掉' },
 ]
 
 const selectStyles = {
@@ -119,22 +119,19 @@ export const DNDSettings = () => {
       }
       const futureDate = new Date(DNDDurationObject.countdown)
       const now = new Date()
-      return `DND will turn off in ${diffBetweenTwoDatesInMinutes(
-        futureDate.getTime(),
-        now.getTime()
-      )} Minutes`
+      return `還有 ${diffBetweenTwoDatesInMinutes(futureDate.getTime(), now.getTime())} 分鐘結束`
     }
 
     return undefined
   }
   return (
-    <SettingsField title="Do not disturb">
-      <SettingsHint className="mt-0 mb-3">Pause Hackertab for a period of time</SettingsHint>
+    <SettingsField title="勿擾">
+      <SettingsHint className="mt-0 mb-3">先把內容收起來，只留窗景和搜尋。</SettingsHint>
       <SettingsFormRow>
         <div className="flex-1">
           <Select
             options={DNDDurations}
-            placeholder="For x minutes"
+            placeholder="選擇時間"
             isMulti={false}
             isClearable={false}
             isSearchable={false}
@@ -145,7 +142,7 @@ export const DNDSettings = () => {
         </div>
 
         <Button size="small" onClick={onApplyClicked}>
-          Apply
+          套用
         </Button>
       </SettingsFormRow>
       {timeoutLabel() && (

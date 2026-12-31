@@ -29,10 +29,10 @@ export const ConfirmModal = ({
         <p className="m-0 text-base leading-relaxed">{description}</p>
         <div className="ml-auto flex flex-row gap-2.5">
           <Button onClick={onClose} size="medium">
-            Cancel
+            取消
           </Button>
           <Button onClick={onConfirm} size="medium">
-            Confirm
+            確定
           </Button>
         </div>
       </div>

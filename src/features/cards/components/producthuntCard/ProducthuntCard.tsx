@@ -47,12 +47,12 @@ export function ProductHuntCard(props: CardPropsType) {
           sortBy={sortBy}
           sortOptions={[
             {
-              label: 'Upvotes',
+              label: '票數',
               value: 'points_count',
               icon: <VscTriangleUp />,
             },
             {
-              label: 'Comments',
+              label: '留言數',
               value: 'comments_count',
               icon: <BiCommentDetail />,
             },

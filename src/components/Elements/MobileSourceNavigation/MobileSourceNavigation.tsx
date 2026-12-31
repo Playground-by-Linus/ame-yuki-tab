@@ -19,8 +19,8 @@ export const MobileSourceNavigation = ({
   const AVAILABLE_CARDS = [...SUPPORTED_CARDS, ...userCustomCards]
   return (
     <nav
-      aria-label="Sources"
-      className="flex w-full shrink-0 overflow-x-auto overscroll-x-contain border-b border-card-border bg-card-bg [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden md:hidden"
+      aria-label="來源"
+      className="flex w-full shrink-0 overflow-x-auto overscroll-x-contain border-b border-card-border [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden md:hidden"
     >
       {cards.map((card) => {
         const constantCard = AVAILABLE_CARDS.find((c) => c.value === card.name)

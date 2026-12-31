@@ -11,7 +11,7 @@ import { MemoizedCardHeader } from '../CardHeader'
 import { MemoizedCardSettings } from '../CardSettings'
 import ArticleItem from './ArticleItem'
 
-const GLOBAL_TAG = { label: 'Global', value: '' }
+const GLOBAL_TAG = { label: '全部', value: '' }
 
 export function HashnodeCard(props: CardPropsType) {
   const { meta } = props
@@ -59,12 +59,12 @@ export function HashnodeCard(props: CardPropsType) {
           sortOptions={(defaults) => [
             ...defaults,
             {
-              label: 'Reactions',
+              label: '回應數',
               value: 'points_count',
               icon: <AiTwotoneHeart />,
             },
             {
-              label: 'Comments',
+              label: '留言數',
               value: 'comments_count',
               icon: <BiCommentDetail />,
             },

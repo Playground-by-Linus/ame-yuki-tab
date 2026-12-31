@@ -10,7 +10,7 @@ import {
 import { Attributes } from 'src/lib/analytics'
 import { useUserPreferences } from 'src/stores/preferences'
 import { Article, BaseItemPropsType } from 'src/types'
-import { format } from 'timeago.js'
+import { formatTimeAgo } from 'src/utils/formatTimeAgo'
 
 const ArticleItem = ({ item, selectedTag, analyticsTag }: BaseItemPropsType<Article>) => {
   const { listingMode } = useUserPreferences()
@@ -45,13 +45,13 @@ const ArticleItem = ({ item, selectedTag, analyticsTag }: BaseItemPropsType<Arti
                 className="text-source-icon"
                 iconClassName="text-inherit"
                 icon={<MdWavingHand />}>
-                {item.points_count || 0} claps
+                {item.points_count || 0} 次掌聲
               </CardMetaItem>
               <CardMetaItem noWrap icon={<BiCommentDetail />}>
-                {item.comments_count || 0} comments
+                {item.comments_count || 0} 則留言
               </CardMetaItem>
               <CardMetaItem noWrap icon={<MdAccessTime />}>
-                {format(new Date(item.published_at))}
+                {formatTimeAgo(new Date(item.published_at))}
               </CardMetaItem>
             </PostMetadata>
           )}

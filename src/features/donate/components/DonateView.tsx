@@ -34,11 +34,11 @@ export const DonateView = ({ setModalOpen }: DonateViewProps) => {
       <div className="px-4 pb-4">
         <p className="my-5 text-center text-base leading-6 text-text-primary">{leadDescription}</p>
         <div className="mt-2 text-[15px] text-text-secondary">
-          <b>What you get</b>
+          <b>你會得到</b>
           <ul className="mt-4 flex list-none flex-col gap-3 pl-0">
             {features.map((feature, index) => (
               <li key={index} className="flex items-center gap-3 text-text-secondary">
-                <span className="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-primary text-white">
+                <span className="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-primary text-on-primary">
                   <TbCheck className="h-4 w-4" />
                 </span>
                 <span>{feature}</span>
@@ -48,7 +48,7 @@ export const DonateView = ({ setModalOpen }: DonateViewProps) => {
         </div>
         <div className="mt-6 flex flex-wrap items-center justify-center gap-2">
           <Button size="medium" variant="secondary" onClick={() => setModalOpen(false)}>
-            Cancel
+            取消
           </Button>
           <Button
             size="medium"

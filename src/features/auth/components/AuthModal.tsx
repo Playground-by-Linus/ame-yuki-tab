@@ -36,14 +36,14 @@ export const AuthModal = ({ showAuth }: AuthModalProps) => {
         .then(({ authLink }) => {
           const safeAuthLink = getSafeHttpUrl(authLink)
           if (!safeAuthLink) {
-            throw new Error('The authentication service returned an invalid URL')
+            throw new Error('登入服務回傳了無效的網址')
           }
           const target = BUILD_TARGET === 'web' ? '_self' : '_blank'
           window.open(safeAuthLink, target, target === '_blank' ? 'noopener,noreferrer' : undefined)
         })
         .catch(() => {
           setAuthError({
-            message: 'Something went wrong, Please try again',
+            message: '沒有成功，請再試一次',
           })
         })
     },
@@ -63,8 +63,8 @@ export const AuthModal = ({ showAuth }: AuthModalProps) => {
         if (!permissionCheck) {
           setAuthError({
             message:
-              'To finish signing in, Hackertab needs signin permission. Click “Allow sign-in”, then approve the Firefox permission prompt.',
-            retry: { label: 'Allow sign-in' },
+              '要完成登入，需要先開啟登入權限。請按「允許登入」，再同意 Firefox 的權限提示。',
+            retry: { label: '允許登入' },
           })
         } else {
           requestOauthLink(provider)
@@ -79,9 +79,8 @@ export const AuthModal = ({ showAuth }: AuthModalProps) => {
       const permissionRequest = await requestHostPermissions()
       if (!permissionRequest) {
         setAuthError({
-          message:
-            'Sign-in permission wasn’t granted. Click “Allow sign-in” to try again, then approve the Firefox prompt.',
-          retry: { label: 'Allow sign-in' },
+          message: '登入權限沒有開啟。請再按一次「允許登入」，並同意 Firefox 的提示。',
+          retry: { label: '允許登入' },
         })
         return
       }
@@ -90,8 +89,8 @@ export const AuthModal = ({ showAuth }: AuthModalProps) => {
     } catch {
       setAuthError({
         message:
-          'Couldn’t request sign-in permission. Open Firefox’s Add-ons Manager, select Hackertab, and allow access to hackertab.dev under Permissions. Then try signing in again.',
-        retry: { label: 'Try again' },
+          '無法要求登入權限。請打開 Firefox 的附加元件管理員，選擇 Hackertab，在「權限」允許存取 hackertab.dev，再重新登入。',
+        retry: { label: '再試一次' },
       })
     }
   }, [requestOauthLink, selectedProvider, setAuthError])
@@ -102,14 +101,12 @@ export const AuthModal = ({ showAuth }: AuthModalProps) => {
       onClose={closeAuthModal}
       header={{
         className: 'justify-center text-center',
-        title: 'Join Hackertab',
+        title: '加入 Hackertab',
         icon: <IoHeartCircle className="text-xl" />,
       }}
       className="md:max-w-sm">
       <div>
-        <p className="p-5 text-center text-base">
-          Create an account to sync, save bookmarks, and earn rewards.
-        </p>
+        <p className="p-5 text-center text-base">建立帳號後可以同步設定與書籤。</p>
         <div className="mb-5 inline-flex w-full flex-col items-center justify-items-center gap-4">
           <Button
             startIcon={<FaGithub className="text-source-icon text-2xl" />}
@@ -121,10 +118,10 @@ export const AuthModal = ({ showAuth }: AuthModalProps) => {
             size="medium">
             {providerId === 'github.com' && (
               <span className="absolute -right-1.5 -top-1.5 rounded-xl bg-accent px-1 text-xs text-white">
-                Last used
+                上次使用
               </span>
             )}
-            Connect with Github
+            用 GitHub 登入
           </Button>
           <Button
             isLoading={getOauthLink.isLoading && getOauthLink.data?.['provider'] === 'google.com'}
@@ -134,10 +131,10 @@ export const AuthModal = ({ showAuth }: AuthModalProps) => {
             size="medium">
             {providerId === 'google.com' && (
               <span className="absolute -right-1.5 -top-1.5 rounded-xl bg-accent px-1 text-xs text-white">
-                Last used
+                上次使用
               </span>
             )}
-            Connect with Google
+            用 Google 登入
           </Button>
         </div>
         {authError && (
@@ -152,15 +149,15 @@ export const AuthModal = ({ showAuth }: AuthModalProps) => {
         )}
         <div className="text-center text-xs">
           <p>
-            By signing in, you agree to our{' '}
+            登入即表示你同意
             <a href={termsAndConditionsLink} target="_blank" rel="noreferrer">
-              terms of Service
-            </a>{' '}
-            and{' '}
-            <a href={privacyPolicyLink} target="_blank" rel="noreferrer">
-              privacy Policy
+              服務條款
             </a>
-            .
+            與
+            <a href={privacyPolicyLink} target="_blank" rel="noreferrer">
+              隱私權政策
+            </a>
+            。
           </p>
         </div>
       </div>

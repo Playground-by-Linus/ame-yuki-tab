@@ -55,14 +55,14 @@ export const AuthProvider = ({ children }: { children: React.ReactNode }) => {
           user: {
             id: user.uid,
             connectedAt: new Date().toISOString(),
-            name: user.displayName || 'Anonymous',
+            name: user.displayName || '訪客',
             imageURL: user.photoURL || '',
             isSupporter: isSupporter,
           },
           providerId: authProvider.providerId,
         })
         if (user.displayName) {
-          showToast(`Welcome, ${user.displayName}`, {
+          showToast(`歡迎，${user.displayName}`, {
             variant: 'success',
           })
         }
@@ -167,7 +167,7 @@ export const AuthProvider = ({ children }: { children: React.ReactNode }) => {
     const unsubscribe = firebaseAuth.onAuthStateChanged(async (fbUser) => {
       if (!fbUser) {
         if (isConnected) {
-          showToast('Session expired, please reconnect', {
+          showToast('登入已過期，請重新登入', {
             variant: 'warning',
           })
 

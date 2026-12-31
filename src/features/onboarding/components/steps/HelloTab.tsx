@@ -10,28 +10,28 @@ import { Occupation } from '../../types'
 
 const OCCUPATIONS: Occupation[] = [
   {
-    title: 'Front-End Engineer',
+    title: '前端工程師',
     value: 'frontend',
     icon: FaPaintBrush,
     sources: ['devto', 'github', 'medium', 'hashnode'],
     tags: ['frontend', 'javascript', 'typescript', 'css', 'react', 'vue.js', 'angularjs'],
   },
   {
-    title: 'Back-End Engineer',
+    title: '後端工程師',
     value: 'backend',
     icon: BsFillGearFill,
     sources: ['devto', 'github', 'medium', 'hashnode'],
     tags: ['backend', 'go', 'php', 'ruby', 'rust', 'r'],
   },
   {
-    title: 'Full Stack Engineer',
+    title: '全端工程師',
     icon: RiDeviceFill,
     value: 'fullstack',
     sources: ['devto', 'github', 'medium', 'hashnode'],
     tags: ['webdev', 'javascript', 'typescript', 'php', 'devops'],
   },
   {
-    title: 'Mobile',
+    title: '行動開發',
     value: 'mobile',
     icon: AiFillMobile,
     sources: ['reddit', 'github', 'medium', 'hashnode'],
@@ -48,35 +48,35 @@ const OCCUPATIONS: Occupation[] = [
     ],
   },
   {
-    title: 'Devops Engineer',
+    title: 'DevOps 工程師',
     value: 'devops',
     icon: FaServer,
     sources: ['hackernoon', 'github', 'reddit', 'hackernews'],
     tags: ['devops', 'kubernetes', 'docker', 'bash'],
   },
   {
-    title: 'Data Engineer',
+    title: '資料工程師',
     value: 'data',
     icon: FaDatabase,
     sources: ['hackernoon', 'github', 'reddit', 'devto'],
     tags: ['data science', 'python', 'artificial intelligence', 'machine learning'],
   },
   {
-    title: 'Security Engineer',
+    title: '資安工程師',
     value: 'security',
     icon: AiFillSecurityScan,
     sources: ['hackernoon', 'github', 'reddit', 'devto'],
     tags: ['security', 'cpp', 'bash', 'python'],
   },
   {
-    title: 'ML Engineer',
+    title: '機器學習工程師',
     value: 'ai',
     icon: FaRobot,
     sources: ['github', 'hackernoon', 'hackernews', 'devto'],
     tags: ['artificial intelligence', 'machine learning', 'python'],
   },
   {
-    title: 'Other',
+    title: '其他',
     value: 'other',
     icon: TbDots,
     sources: ['hackernews', 'github', 'producthunt', 'devto'],
@@ -129,10 +129,10 @@ export const HelloTab = () => {
     <div>
       <div className="flex flex-col justify-center gap-2.5 pb-6 pt-2 md:pb-11 md:pt-8">
         <h1 className="text-center text-xl font-bold leading-snug text-[var(--tab-title-color)] md:text-2xl">
-          👋 Let’s set up your Hackertab
+          先設定你的新分頁
         </h1>
         <p className="text-center text-base text-[var(--tab-description-color)] md:text-lg">
-          Select your developer role 👨🏻‍💻 to personalize your Hackertab.
+          選一個最接近的角色，會先幫你排好來源。
         </p>
       </div>
       <div className="grid auto-rows-[minmax(88px,auto)] grid-cols-2 gap-3 md:mx-[72px] md:auto-rows-[minmax(110px,auto)] md:grid-cols-3 md:gap-[18px]">
@@ -162,7 +162,7 @@ export const HelloTab = () => {
             type="button"
             className="flex min-h-11 w-full cursor-pointer items-center justify-center gap-2 rounded-full border-0 bg-[var(--tab-positive-button-background)] px-4 py-2 text-[var(--tab-positive-button-text)] hover:brightness-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary md:min-h-0 md:w-auto"
             onClick={onStartClicked}>
-            <BsArrowRight /> Start now
+            <BsArrowRight /> 開始使用
           </button>
         )}
       </div>

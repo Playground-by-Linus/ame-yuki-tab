@@ -1,4 +1,4 @@
-export const MY_LANGUAGES_OPTION = { label: 'My Stack', value: 'myLangs' }
+export const MY_LANGUAGES_OPTION = { label: '我的主題', value: 'myLangs' }
 
 import AppleCalendarLogo from 'src/assets/calendar_icons/apple.svg?react'
 import GoogleCalendarLogo from 'src/assets/calendar_icons/google.svg?react'
@@ -17,7 +17,7 @@ type CalendarProviderPayload = {
 
 export const CALENDAR_PROVIDERS = {
   google: {
-    name: 'Google Calendar',
+    name: 'Google 日曆',
     Logo: GoogleCalendarLogo,
     addToCalendar({ title, startDate, endDate, description, location }: CalendarProviderPayload) {
       openCalendarUrl(
@@ -31,7 +31,7 @@ export const CALENDAR_PROVIDERS = {
   },
 
   outlook: {
-    name: 'Outlook Calendar',
+    name: 'Outlook 行事曆',
     Logo: OutlookCalendarLogo,
     addToCalendar({ title, startDate, endDate, description, location }: CalendarProviderPayload) {
       openCalendarUrl(
@@ -46,7 +46,7 @@ export const CALENDAR_PROVIDERS = {
   },
 
   yahoo: {
-    name: 'Yahoo Calendar',
+    name: 'Yahoo 行事曆',
     Logo: YahooCalendarLogo,
     addToCalendar({ title, startDate, endDate, description, location }: CalendarProviderPayload) {
       openCalendarUrl(
@@ -61,7 +61,7 @@ export const CALENDAR_PROVIDERS = {
   },
 
   apple: {
-    name: 'Apple Calendar',
+    name: 'Apple 行事曆',
     Logo: AppleCalendarLogo,
     addToCalendar({ title, startDate, endDate, description, location }: CalendarProviderPayload) {
       const ics = `

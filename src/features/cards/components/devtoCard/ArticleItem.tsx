@@ -13,7 +13,7 @@ import {
 import { Attributes } from 'src/lib/analytics'
 import { useUserPreferences } from 'src/stores/preferences'
 import { Article, BaseItemPropsType } from 'src/types'
-import { format } from 'timeago.js'
+import { formatTimeAgo } from 'src/utils/formatTimeAgo'
 
 const ArticleItem = (props: BaseItemPropsType<Article>) => {
   const { item, analyticsTag } = props
@@ -44,9 +44,11 @@ const ArticleItem = (props: BaseItemPropsType<Article>) => {
           {listingMode === 'normal' && (
             <>
               <PostMetadata as="p" layout="block">
-                <CardMetaItem icon={<MdAccessTime />}>{format(new Date(item.published_at))}</CardMetaItem>
-                <CardMetaItem icon={<BiCommentDetail />}>{item.comments_count} comments</CardMetaItem>
-                <CardMetaItem icon={<AiOutlineLike />}>{item.points_count} reactions</CardMetaItem>
+                <CardMetaItem icon={<MdAccessTime />}>
+                  {formatTimeAgo(new Date(item.published_at))}
+                </CardMetaItem>
+                <CardMetaItem icon={<BiCommentDetail />}>{item.comments_count} 則留言</CardMetaItem>
+                <CardMetaItem icon={<AiOutlineLike />}>{item.points_count} 個回應</CardMetaItem>
               </PostMetadata>
               {item.tags?.length > 0 && (
                 <CardMetaContainer className="post-tags">

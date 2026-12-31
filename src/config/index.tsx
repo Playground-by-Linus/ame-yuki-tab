@@ -10,10 +10,10 @@ export const SENTRY_DSN = import.meta.env.VITE_SENTRY_DSN
 // Meta
 export const name = 'Hackertab.dev'
 export const slogan = '— Stay updated with the new technology and trends'
-export const repository = 'https://github.com/medyo/hackertab.dev'
+export const upstreamRepository = 'https://github.com/medyo/hackertab.dev'
+export const repository = 'https://github.com/Playground-by-Linus/ame-yuki-tab'
 export const ref = 'ref=hackertab.dev'
 export const contactEmail = 'hello@hackertab.dev'
-export const supportLink = 'https://github.com/medyo/hackertab.dev/issues'
 export const privacyPolicyLink = 'https://www.hackertab.dev/privacy-policy'
 export const termsAndConditionsLink = 'https://www.hackertab.dev/terms-and-conditions'
 export const changeLogLink = 'https://api.github.com/repos/medyo/hackertab.dev/releases'
@@ -27,7 +27,7 @@ export type DateRangeType = {
   label: string
 }
 export const dateRanges: DateRangeType[] = [
-  { label: 'Today', value: 'daily' },
-  { label: 'This week', value: 'weekly' },
-  { label: 'This month', value: 'monthly' },
+  { label: '今天', value: 'daily' },
+  { label: '本週', value: 'weekly' },
+  { label: '本月', value: 'monthly' },
 ]

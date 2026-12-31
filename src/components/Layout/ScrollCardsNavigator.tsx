@@ -88,20 +88,20 @@ export const ScrollCardsNavigator = ({ container }: { container: HTMLDivElement 
     <div>
       {leftButtonVisible && (
         <button
-          aria-label="Previous cards"
-          className="absolute left-0 top-[45%] z-[2] hidden size-12 cursor-pointer items-center justify-center rounded-full border-0 bg-card-action-bg text-card-action-fg opacity-80 shadow-[0_0_20px_var(--card-border-color)] hover:opacity-100 md:flex"
+          aria-label="上一欄"
+          className="absolute left-1 top-[45%] z-[2] hidden h-14 w-8 cursor-pointer items-center justify-center rounded-lg border-0 bg-transparent text-text-secondary transition-colors duration-150 hover:bg-button-bg hover:text-text-primary focus-visible:outline-2 focus-visible:outline-primary md:flex"
           onClick={() => scrollTo('left')}
         >
-          <FiChevronLeft size={32} />
+          <FiChevronLeft size={24} />
         </button>
       )}
       {rightButtonVisible && (
         <button
-          aria-label="Next cards"
-          className="absolute right-0 top-[45%] z-[2] hidden size-12 cursor-pointer items-center justify-center rounded-full border-0 bg-card-action-bg text-card-action-fg opacity-80 shadow-[0_0_20px_var(--card-border-color)] hover:opacity-100 md:flex"
+          aria-label="下一欄"
+          className="absolute right-1 top-[45%] z-[2] hidden h-14 w-8 cursor-pointer items-center justify-center rounded-lg border-0 bg-transparent text-text-secondary transition-colors duration-150 hover:bg-button-bg hover:text-text-primary focus-visible:outline-2 focus-visible:outline-primary md:flex"
           onClick={() => scrollTo('right')}
         >
-          <FiChevronRight size={32} />
+          <FiChevronRight size={24} />
         </button>
       )}
     </div>

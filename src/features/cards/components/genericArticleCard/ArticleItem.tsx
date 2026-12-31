@@ -10,7 +10,7 @@ import {
 import { Attributes } from 'src/lib/analytics'
 import { useUserPreferences } from 'src/stores/preferences'
 import { Article, BaseItemPropsType } from 'src/types'
-import { format } from 'timeago.js'
+import { formatTimeAgo } from 'src/utils/formatTimeAgo'
 
 const ArticleItem = (props: BaseItemPropsType<Article>) => {
   const { item, selectedTag, analyticsTag } = props
@@ -39,7 +39,7 @@ const ArticleItem = (props: BaseItemPropsType<Article>) => {
             <>
               <PostMetadata as="p" layout="block">
                 <CardMetaItem icon={<MdAccessTime />}>
-                  {format(new Date(item.published_at))}
+                  {formatTimeAgo(new Date(item.published_at))}
                 </CardMetaItem>
               </PostMetadata>
               {item.tags?.length > 0 && (

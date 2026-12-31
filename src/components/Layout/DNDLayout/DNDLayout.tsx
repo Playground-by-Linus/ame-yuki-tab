@@ -1,39 +1,32 @@
-import { useLayoutEffect, useRef } from 'react'
-import { BsChevronDown } from 'react-icons/bs'
-import { SearchBarWithLogo } from 'src/components/Elements'
+import { FiChevronDown } from 'react-icons/fi'
+import { SearchEngineBar } from 'src/components/Elements/SearchBar/SearchEngineBar'
+import { WindowCanvas, WindowClock } from 'src/features/window'
 import { useUiStore } from 'src/stores/ui'
 
 export const DNDLayout = () => {
-  const cardsLayoutContainer = useRef<HTMLElement | null>(null)
   const dndOverlayVisible = useUiStore((state) => state.dndOverlayVisible)
 
-  useLayoutEffect(() => {
-    cardsLayoutContainer.current = document.querySelector('.AppContent')
-  }, [])
-
   const onScrollToCardsLayoutClicked = () => {
-    if (!cardsLayoutContainer.current) {
-      return
-    }
-    cardsLayoutContainer.current?.scrollIntoView({ behavior: 'smooth' })
+    document.querySelector('.AppContent')?.scrollIntoView({ behavior: 'smooth' })
   }
 
   return (
-    <section className="DNDContent mx-2 flex min-h-full flex-col items-center justify-center">
-      <div className="flex w-full grow items-center justify-center">
-        <div className="w-full max-w-4xl px-4">
-          <SearchBarWithLogo />
-        </div>
+    <section className="DNDContent relative flex min-h-full flex-col justify-between overflow-hidden px-8 pb-6 pt-12 text-window-fg md:px-16">
+      <WindowCanvas />
+      <div className="pointer-events-none relative">
+        <WindowClock large />
       </div>
-
-      <button
-        className={`group flex cursor-pointer flex-col items-center gap-3 bg-transparent pb-16 pt-5 text-lg text-text-primary transition-all duration-200 ease-in sm:pb-5 ${
-          dndOverlayVisible ? 'visible' : 'invisible'
-        }`}
-        onClick={() => onScrollToCardsLayoutClicked()}>
-        Scroll for Dev News
-        <BsChevronDown className="text-xl transition-all duration-300 ease-in-out group-hover:translate-y-2" />
-      </button>
+      <div className="relative flex flex-col items-start gap-8">
+        <SearchEngineBar className="max-w-2xl md:mx-0 md:w-full md:flex-none" />
+        <button
+          className={`flex h-11 cursor-pointer items-center gap-2 border-0 bg-transparent p-0 text-base ${
+            dndOverlayVisible ? 'visible' : 'invisible'
+          }`}
+          onClick={onScrollToCardsLayoutClicked}>
+          往下看今天的內容
+          <FiChevronDown aria-hidden="true" />
+        </button>
+      </div>
     </section>
   )
 }

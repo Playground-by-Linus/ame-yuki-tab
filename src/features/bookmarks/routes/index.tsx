@@ -6,7 +6,7 @@ const Bookmarks = () => {
   const { userBookmarks } = useBookmarks()
   return (
     <SettingsContentLayout
-      title="Bookmarks"
+      title="書籤"
       description="Select the programming languages you use the most or interested in keeping uptodate with">
       <div>
         {userBookmarks.map((bm) => (

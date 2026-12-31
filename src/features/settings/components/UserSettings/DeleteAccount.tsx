@@ -23,12 +23,12 @@ export const DeleteAccount = () => {
       .then(() => {
         logout()
         trackUserDelete()
-        showToast('Account deleted successfully', {
+        showToast('帳號已刪除', {
           variant: 'success',
         })
       })
       .catch(() => {
-        showToast('Failed to delete account', {
+        showToast('帳號刪除失敗', {
           variant: 'error',
         })
       })
@@ -38,17 +38,15 @@ export const DeleteAccount = () => {
     <SettingsField
       title={
         <>
-          Delete account?
+          刪除帳號
           <br />
-          <span className="mt-3 block text-xs">
-            This action is irreversible and will delete all your data. Proceed with caution.
-          </span>
+          <span className="mt-3 block text-xs">刪除後無法復原，所有資料都會消失。</span>
         </>
       }>
       <ConfirmModal
         showModal={confirmDelete}
-        title="Confirm delete account"
-        description="Are you sure you want to delete your account? This action is irreversible and will delete all your data including your streaks and settings."
+        title="確定要刪除帳號嗎？"
+        description="刪除後無法復原，連續天數和設定都會消失。"
         onClose={() => setConfirmDelete(false)}
         onConfirm={onDeleteAccount}
       />
@@ -57,7 +55,7 @@ export const DeleteAccount = () => {
         size="small"
         onClick={() => setConfirmDelete(true)}
         isLoading={deleteAccountMutation.isLoading}>
-        Delete account
+        刪除帳號
       </Button>
     </SettingsField>
   )

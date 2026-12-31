@@ -3,15 +3,14 @@ import { twMerge } from 'tailwind-merge'
 import { Spinner } from '../Spinner'
 const sizes = {
   small: 'px-3 py-1 text-sm',
-  medium: 'h-10 px-4 text-lg',
+  medium: 'h-10 px-4 text-base',
   large: 'px-8 py-4 text-xl',
 }
 
 const variants = {
   default: 'bg-button-bg text-button-fg hover:bg-button-bg-hover hover:text-button-fg-hover',
-  primary: 'bg-primary text-white hover:opacity-90',
-  secondary:
-    'bg-button-bg text-button-fg hover:bg-button-bg-hover hover:text-button-fg-hover',
+  primary: 'bg-primary text-on-primary hover:opacity-90',
+  secondary: 'bg-button-bg text-button-fg hover:bg-button-bg-hover hover:text-button-fg-hover',
 }
 
 type ButtonProps = {
@@ -37,7 +36,7 @@ export const Button = ({
   return (
     <button
       className={twMerge(
-        'relative inline-flex items-center justify-center gap-2 rounded-full border-0 text-center',
+        'relative inline-flex items-center justify-center gap-2 rounded-lg border-0 text-center transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary',
         'cursor-pointer',
         variants[variant],
         'disabled:cursor-not-allowed disabled:opacity-80',

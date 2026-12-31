@@ -23,12 +23,12 @@ export const RssSetting = ({ onAdded }: RssSettingProps) => {
 
   const onRssAddClick = async () => {
     if (!rssUrl) {
-      setRssInputFeedback('Please provide an RSS Feed URL')
+      setRssInputFeedback('請輸入 RSS 網址')
       return
     }
 
     if (!isValidURL(rssUrl)) {
-      setRssInputFeedback('Invalid RSS Feed URL. Please check and try again')
+      setRssInputFeedback('網址格式不對，請檢查後再試一次')
       return
     }
 
@@ -39,7 +39,7 @@ export const RssSetting = ({ onAdded }: RssSettingProps) => {
       let value = info.title.toLowerCase()
 
       if (userCustomCards.some((card) => card.link === info.link)) {
-        setRssInputFeedback('RSS Feed already exists')
+        setRssInputFeedback('這個來源已經加過了')
         return
       }
 
@@ -58,22 +58,22 @@ export const RssSetting = ({ onAdded }: RssSettingProps) => {
         { id: cards.length, name: customCard.value, type: customCard.type },
       ]
       setCards(newCards)
-      showToast(`${customCard.label} added to your sources`, { variant: 'success' })
+      showToast(`已加入 ${customCard.label}`, { variant: 'success' })
       //setSelectedCards(newCards)
       identifyUserCards(newCards.map((card) => card.name))
       trackRssSourceAdd(customCard.value)
       setRssUrl('')
-      setRssInputFeedback('RSS Feed Added')
+      setRssInputFeedback('已加入')
       onAdded?.()
     } catch (_) {
-      setRssInputFeedback('Error occured. Please check and try again')
+      setRssInputFeedback('讀不到這個 RSS，請檢查網址後再試一次')
     } finally {
       setIsRssInputLoading(false)
     }
   }
 
   return (
-    <SettingsField title="RSS Feed URL">
+    <SettingsField title="RSS 網址">
       <SettingsFormRow>
         <SettingsTextInput
           type="text"
@@ -88,9 +88,9 @@ export const RssSetting = ({ onAdded }: RssSettingProps) => {
             <Button
               startIcon={<BsRssFill />}
               size="small"
-              className="!bg-[#ee802f] !text-white hover:!bg-[#f99147] hover:!text-white"
+              variant="primary"
               onClick={onRssAddClick}>
-              Add
+              加入
             </Button>
           </div>
         )}

@@ -2,7 +2,11 @@ import { SearchEngineType } from 'src/types'
 
 export const AI_PROMPT_ENGINES: SearchEngineType[] = [
   {
-    label: 'Chatgpt',
+    label: 'Google',
+    url: 'https://www.google.com/search?q=',
+  },
+  {
+    label: 'ChatGPT',
     url: 'https://chatgpt.com/?q=',
   },
   {

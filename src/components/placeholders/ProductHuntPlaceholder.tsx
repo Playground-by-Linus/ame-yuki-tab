@@ -2,7 +2,7 @@ import React from 'react'
 
 export const ProductHuntPlaceholder = () => {
   return (
-    <div className="flex flex-row animate-pulse snap-start px-4 pb-6 pt-4">
+    <div className="flex flex-row animate-pulse pb-7 pt-5">
       <span className="mr-4 inline-block size-[50px] shrink-0 bg-placeholder-bg" />
       <div className="mr-5 flex flex-auto flex-col">
         <span className="block h-[17px] rounded bg-placeholder-bg" />

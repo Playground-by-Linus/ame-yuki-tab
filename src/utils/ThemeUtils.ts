@@ -1,6 +1,6 @@
 import { Theme } from 'src/types'
 
-const SYSTEM_THEME_QUERY = '(prefers-color-scheme: dark)'
+export const SYSTEM_THEME_QUERY = '(prefers-color-scheme: dark)'
 
 export const resolveThemePreference = (theme: Theme): Exclude<Theme, 'system'> => {
   if (theme !== 'system') {

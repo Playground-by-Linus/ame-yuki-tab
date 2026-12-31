@@ -41,12 +41,12 @@ export function HackernewsCard(props: CardPropsType) {
           sortOptions={(defaults) => [
             ...defaults,
             {
-              label: 'Points',
+              label: '分數',
               value: 'points_count',
               icon: <BiSolidCircle />,
             },
             {
-              label: 'Comments',
+              label: '留言數',
               value: 'comments_count',
               icon: <BiCommentDetail />,
             },

@@ -33,11 +33,7 @@ export const Toast = ({ children, variant = 'info', onClose }: ToastProps) => {
       </span>
       <div className="ht-toast__message">{children}</div>
       {onClose && (
-        <button
-          type="button"
-          className="ht-toast__close"
-          aria-label="Dismiss notification"
-          onClick={onClose}>
+        <button type="button" className="ht-toast__close" aria-label="關閉通知" onClick={onClose}>
           <FiX aria-hidden="true" />
         </button>
       )}

@@ -1,20 +1,14 @@
 import { clsx } from 'clsx'
 import { useCallback, useEffect, useState } from 'react'
-import { BsFillBookmarksFill, BsFillGearFill } from 'react-icons/bs'
-import { CgTab } from 'react-icons/cg'
 import { FaCrown } from 'react-icons/fa'
-import { HiMenuAlt2 } from 'react-icons/hi'
-import { MdDoDisturbOff } from 'react-icons/md'
-import { RiDashboardHorizontalFill } from 'react-icons/ri'
-import { TfiLayoutColumn4Alt } from 'react-icons/tfi'
+import { FiBookmark, FiColumns, FiGrid, FiMenu, FiMoon, FiSettings } from 'react-icons/fi'
 import { Link, useLocation, useNavigate } from 'react-router-dom'
-import AvatarPlaceholder from 'src/assets/icons/avatar.svg?react'
 import StreakIcon from 'src/assets/icons/fire_icon.svg?react'
-import HackertabLogo from 'src/assets/logo.svg?react'
 import { UserTags } from 'src/components/Elements/UserTags'
 import { useAuth } from 'src/features/auth'
 import { Changelog } from 'src/features/changelog'
 import { useRemoteConfigStore } from 'src/features/remoteConfig'
+import { useWindowPanelVisible } from 'src/features/window'
 import { trackDNDDisable, trackDisplayTypeChange } from 'src/lib/analytics'
 import { useUserPreferences } from 'src/stores/preferences'
 import { useUiStore } from 'src/stores/ui'
@@ -26,7 +20,7 @@ import { SearchEngineBar } from '../Elements/SearchBar/SearchEngineBar'
 const { DonateModal } = lazyImport(() => import('src/features/donate'), 'DonateModal')
 
 export const Header = () => {
-  const { openAuthModal, user, isConnected, isConnecting } = useAuth()
+  const { user, isConnected, isConnecting } = useAuth()
   const [openDonateModal, setOpenDonateModal] = useState(false)
   const paywall = useRemoteConfigStore((state) => state.paywall)
   const dndOverlayVisible = useUiStore((state) => state.dndOverlayVisible)
@@ -34,6 +28,7 @@ export const Header = () => {
   const { theme, setDNDDuration, isDNDModeActive, layout, setLayout } = useUserPreferences()
   const navigate = useNavigate()
   const location = useLocation()
+  const windowPanelVisible = useWindowPanelVisible()
 
   useEffect(() => applyThemePreference(theme), [theme])
 
@@ -52,80 +47,69 @@ export const Header = () => {
 
   return (
     <>
-      <header className="sticky top-0 z-[1] mx-[1%] mt-2.5 flex min-h-12 shrink-0 flex-row flex-wrap items-center gap-2.5">
-        <div className="order-1 md:hidden">
-          <button
-            type="button"
-            aria-label="Open navigation menu"
-            className="inline-flex size-11 cursor-pointer items-center justify-center rounded-full border-0 bg-button-bg p-0 text-lg text-button-fg hover:bg-button-bg-hover hover:text-button-fg-hover"
-            onClick={() => setSettingsDrawerOpen(true)}>
-            <HiMenuAlt2 />
-          </button>
-        </div>
-        <span className="order-1 mr-auto inline-flex h-10 items-center gap-1 !rounded-none !bg-transparent !p-0 text-[var(--app-name-text-color)] md:order-none md:mr-0">
-          <span className="inline-flex items-center text-2xl">
-            <CgTab />
+      <header className="sticky top-0 z-[1] flex min-h-20 shrink-0 flex-row flex-wrap items-center gap-x-8 gap-y-2 px-4 pt-3 md:px-10">
+        <button
+          type="button"
+          aria-label="開啟選單"
+          className="inline-flex size-11 cursor-pointer items-center justify-center border-0 bg-transparent p-0 text-xl text-text-primary md:hidden"
+          onClick={() => setSettingsDrawerOpen(true)}>
+          <FiMenu />
+        </button>
+        {!windowPanelVisible && (
+          <span className="mr-auto inline-flex h-10 items-center gap-2 md:mr-0">
+            <Link
+              to="/"
+              className="text-base font-medium leading-none text-text-primary no-underline">
+              Hackertab
+            </Link>
+            <Changelog />
           </span>
-          <Link to="/" className="inline-flex items-center leading-none">
-            <HackertabLogo
-              aria-label="hackertab.dev"
-              className="inline-block h-4 w-auto fill-[var(--app-name-text-color)]"
-            />
-          </Link>
-          <Changelog />
-        </span>
+        )}
 
-        <div
-          className={clsx(
-            'order-3 hidden h-10 w-full flex-none items-center transition-[opacity,transform,visibility] duration-300 md:order-none md:flex md:w-auto md:flex-1',
-            dndOverlayVisible && 'invisible translate-y-[5px] opacity-0'
-          )}>
-          <SearchEngineBar />
-        </div>
+        {windowPanelVisible ? (
+          <UserTags />
+        ) : (
+          <div
+            className={clsx(
+              'hidden h-12 items-center transition-[opacity,visibility] duration-300 md:flex md:flex-1',
+              dndOverlayVisible && 'invisible opacity-0'
+            )}>
+            {!dndOverlayVisible && <SearchEngineBar className="md:max-w-xl md:mx-0" />}
+          </div>
+        )}
 
-        <div className="order-2 ml-auto hidden flex-row content-center gap-2 md:order-none md:inline-flex">
+        <div className="ml-auto hidden flex-row items-center gap-1 md:inline-flex">
           {isDNDModeActive() && (
-            <Button onClick={onUnpauseClicked} className="font-bold">
-              <MdDoDisturbOff />
-              Unpause
+            <Button onClick={onUnpauseClicked} className="mr-2">
+              <FiMoon />
+              結束勿擾
             </Button>
           )}
-          <CircleButton onClick={onSettingsClick}>
-            <BsFillGearFill />
-          </CircleButton>
-          <CircleButton onClick={onLayoutChange}>
-            {layout === 'cards' ? <RiDashboardHorizontalFill /> : <TfiLayoutColumn4Alt />}
-          </CircleButton>
-          <CircleButton onClick={() => navigate('/settings/bookmarks')}>
-            <BsFillBookmarksFill />
-          </CircleButton>
           <CircleButton
-            isLoading={isConnecting}
-            className={clsx('relative', !isConnected && 'overflow-hidden')}
-            onClick={() => (isConnected ? navigate('/settings/general') : openAuthModal())}>
-            {isConnected ? (
-              <>
-                <img
-                  className="h-10 w-10 rounded-full border-2 border-[#ff8f1f]"
-                  src={user?.imageURL}
-                  alt="Profile"
-                />
-                <div className="absolute bottom-[-8px] left-0 right-0 inline-block leading-[1.15] text-white">
-                  <span className="inline-flex items-center justify-center rounded-xl border-2 border-background bg-[#f88e0c] px-1.5 py-px pl-[22px] text-[11px] font-bold text-white">
-                    <StreakIcon className="absolute left-[-1.5px] top-[-1.5px] w-[2em] drop-shadow-[0_-4px_4px_rgb(0_0_0_/_0.4)]" />{' '}
-                    {user?.streak || 1}
-                  </span>
-                </div>
-              </>
-            ) : (
-              <AvatarPlaceholder className="mt-2.5 h-9 w-9 rounded-full" />
-            )}
+            label={layout === 'cards' ? '改用推薦牆' : '改用分欄'}
+            onClick={onLayoutChange}>
+            {layout === 'cards' ? <FiGrid /> : <FiColumns />}
           </CircleButton>
+          <CircleButton label="書籤" onClick={() => navigate('/settings/bookmarks')}>
+            <FiBookmark />
+          </CircleButton>
+          <CircleButton label="設定" onClick={onSettingsClick}>
+            <FiSettings />
+          </CircleButton>
+          {isConnected && (
+            <CircleButton
+              label="帳號"
+              isLoading={isConnecting}
+              className="relative"
+              onClick={() => navigate('/settings/general')}>
+              <img className="size-8 rounded-full" src={user?.imageURL} alt="個人頭像" />
+              <span className="absolute -bottom-1 inline-flex items-center rounded bg-primary px-1 text-[11px] text-on-primary">
+                <StreakIcon className="w-3" /> {user?.streak || 1}
+              </span>
+            </CircleButton>
+          )}
           {paywall?.enabled && (
-            <Button
-              onClick={() => setOpenDonateModal(true)}
-              variant="primary"
-              className="font-bold">
+            <Button onClick={() => setOpenDonateModal(true)} className="ml-2">
               <FaCrown />
               {paywall.headerCta}
             </Button>
@@ -133,7 +117,11 @@ export const Header = () => {
         </div>
 
         {openDonateModal && <DonateModal setModalOpen={setOpenDonateModal} />}
-        {location.pathname === '/' && <UserTags />}
+        {!windowPanelVisible && location.pathname === '/' && (
+          <div className="hidden w-full md:block">
+            <UserTags />
+          </div>
+        )}
       </header>
     </>
   )

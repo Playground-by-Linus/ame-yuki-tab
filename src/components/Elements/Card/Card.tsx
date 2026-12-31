@@ -17,7 +17,7 @@ export const Card = React.forwardRef<HTMLDivElement, RootCardProps>(
     { meta, titleComponent, settingsComponent, className, withAds = false, children, knob },
     ref
   ) => {
-    const { icon, label, badge } = meta
+    const { label } = meta
     const [canAdsLoad, setCanAdsLoad] = useState(true)
     const { user } = useAuth()
     const dndOverlayVisible = useUiStore((state) => state.dndOverlayVisible)
@@ -33,40 +33,35 @@ export const Card = React.forwardRef<HTMLDivElement, RootCardProps>(
       <div
         ref={ref}
         className={clsx(
-          'card-shell flex snap-start flex-col overflow-hidden rounded-lg border border-card-border bg-card-bg',
+          'card-shell flex snap-start flex-col overflow-hidden px-4 md:px-0',
           className
         )}>
         <MobileBreakpoint>
           {settingsComponent && (
-            <div className="fixed right-4 bottom-4 z-[2] flex size-12 items-center justify-center rounded-full border border-transparent bg-primary text-white shadow-[0_2px_8px_var(--card-actions-shadow)] md:hidden [&_svg]:text-2xl">
+            <div className="fixed right-4 bottom-4 z-[2] flex size-12 items-center justify-center rounded-full border border-transparent bg-primary text-on-primary shadow-lg md:hidden [&_svg]:text-2xl">
               {settingsComponent}
             </div>
           )}
         </MobileBreakpoint>
-        <div className="group/card-header relative hidden h-14 items-center justify-center gap-1.5 py-3 text-base font-normal text-card-header-fg hover:bg-[linear-gradient(90deg,var(--card-actions-shadow)_0%,transparent_34%)] md:flex">
-          {knob}
-          <span className="flex size-4">{icon}</span> {titleComponent || label}{' '}
+        <div className="group/card-header relative mb-2 hidden h-14 shrink-0 items-center gap-3 border-b border-card-border text-lg font-bold text-card-header-fg md:flex">
+          <div className="flex min-w-0 items-center gap-2 [&>p]:max-w-none">
+            {titleComponent || label}
+          </div>
           <DesktopBreakpoint>
-            {settingsComponent && (
-              <span className="flex cursor-pointer justify-center text-[1.2em] text-[#96a2ae] opacity-0 transition-opacity duration-200 group-hover/card-header:opacity-100 focus-within:opacity-100">
-                {settingsComponent}
-              </span>
-            )}
+            <div className="ml-auto flex items-center text-text-secondary opacity-0 transition-opacity duration-150 group-hover/card-header:opacity-100 focus-within:opacity-100">
+              {settingsComponent}
+              {knob}
+            </div>
           </DesktopBreakpoint>
-          {badge && (
-            <span className="inline-flex h-5 w-auto items-center justify-center rounded-full bg-[var(--tooltip-accent-color)] px-1.5 text-center text-xs lowercase text-white">
-              {badge}
-            </span>
-          )}
         </div>
 
         {canAdsLoad && withAds && !user?.isSupporter && (
-          <div className="relative snap-start border-b border-card-divider px-4 py-2 hover:bg-card-focus">
+          <div className="relative snap-start py-3 empty:hidden">
             <AdvBanner />
           </div>
         )}
 
-        <div className="app-scrollbar flex grow flex-col overflow-x-hidden overflow-y-auto [scroll-snap-type:y_mandatory]">
+        <div className="app-scrollbar feed-column flex grow flex-col overflow-x-hidden overflow-y-auto pb-8 pr-2">
           {children}
         </div>
       </div>
