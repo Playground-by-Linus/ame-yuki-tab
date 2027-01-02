@@ -7,6 +7,7 @@
   },
   "host_permissions": [
     "https://*.hackertab.dev/*",
+    "https://github.com/*",
     "https://simonwillison.net/*",
     "https://www.spoon-tamago.com/*",
     "https://spoon-tamago.com/*",

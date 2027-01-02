@@ -1,5 +1,6 @@
 import { MenuDivider, MenuItem } from '@szhsin/react-menu'
 import { useCallback, useMemo } from 'react'
+import { MdTrendingUp } from 'react-icons/md'
 import { VscRepoForked, VscStarFull } from 'react-icons/vsc'
 import { Card } from 'src/components/Elements'
 import { ListRepoComponent } from 'src/components/List/ListRepoComponent'
@@ -8,24 +9,46 @@ import { useUserPreferences } from 'src/stores/preferences'
 import { CardPropsType, Repository } from 'src/types'
 import { useGetGithubRepos } from '../../api/getGithubRepos'
 import { useLazyListLoad } from '../../hooks/useLazyListLoad'
-import { useSelectedTags } from '../../hooks/useSelectedTags'
+import {
+  ALL_LANGUAGES_OPTION,
+  isProgrammingLanguage,
+  MY_PROGRAMMING_LANGUAGES_OPTION,
+  PROGRAMMING_LANGUAGES,
+} from '../../config/languages'
 import { CardHeaderPill } from '../CardHeaderPill'
-import { CardLanguagePill } from '../CardLanguagePill'
 import { CARD_MENU_ITEM_CLASS, MemoizedCardSettings } from '../CardSettings'
 import RepoItem from './RepoItem'
-
-const GLOBAL_TAG = { label: '全部', value: 'global' }
 
 export function GithubCard(props: CardPropsType) {
   const { meta } = props
 
   const { ref, isVisible } = useLazyListLoad()
   const setCardSettings = useUserPreferences((state) => state.setCardSettings)
-  const { queryTags, selectedTag, cardSettings, emptyStateProps } = useSelectedTags({
-    source: meta.value,
-    fallbackTag: GLOBAL_TAG,
-  })
+  const cardSettings = useUserPreferences((state) => state.cardsSettings?.[meta.value])
+  const userSelectedTags = useUserPreferences((state) => state.userSelectedTags)
   const { dateRange, language, sortBy } = cardSettings ?? {}
+
+  const myLanguages = useMemo(
+    () => userSelectedTags.map((tag) => tag.value).filter(isProgrammingLanguage),
+    [userSelectedTags]
+  )
+  const languageOptions = useMemo(
+    () => [
+      ALL_LANGUAGES_OPTION,
+      ...(myLanguages.length ? [MY_PROGRAMMING_LANGUAGES_OPTION] : []),
+      ...PROGRAMMING_LANGUAGES,
+    ],
+    [myLanguages]
+  )
+  // 上方主題列可能寫入不是程式語言的主題，這時顯示全部語言。
+  const selectedLanguage =
+    languageOptions.find((option) => option.value === language) ?? ALL_LANGUAGES_OPTION
+
+  const queryLanguages = useMemo(() => {
+    if (selectedLanguage.value === ALL_LANGUAGES_OPTION.value) return []
+    if (selectedLanguage.value === MY_PROGRAMMING_LANGUAGES_OPTION.value) return myLanguages
+    return [selectedLanguage.value]
+  }, [selectedLanguage, myLanguages])
 
   const selectedDateRange = useMemo(
     () => dateRanges.find((date) => date.value === dateRange) || dateRanges[0],
@@ -33,7 +56,7 @@ export function GithubCard(props: CardPropsType) {
   )
 
   const { data, error, isLoading } = useGetGithubRepos({
-    tags: queryTags,
+    languages: queryLanguages,
     dateRange: selectedDateRange.value,
     config: {
       enabled: isVisible,
@@ -45,19 +68,26 @@ export function GithubCard(props: CardPropsType) {
       <RepoItem
         item={item}
         key={item.id}
-        selectedTag={selectedTag}
+        selectedTag={selectedLanguage}
         analyticsTag={meta.analyticsTag}
         dateRange={dateRange}
       />
     ),
-    [meta.analyticsTag, selectedTag, dateRange]
+    [meta.analyticsTag, selectedLanguage, dateRange]
   )
 
   const headerTitle = useMemo(() => {
     return (
       <>
         GitHub{' '}
-        <CardLanguagePill source={meta.value} fallbackTag={GLOBAL_TAG} selectedTag={selectedTag} />{' '}
+        <CardHeaderPill
+          label="切換程式語言"
+          options={languageOptions}
+          value={selectedLanguage.value}
+          onSelect={(language) => setCardSettings(meta.value, { ...cardSettings, language })}
+        >
+          {selectedLanguage.label}
+        </CardHeaderPill>{' '}
         <CardHeaderPill
           label="切換時間範圍"
           options={dateRanges}
@@ -68,7 +98,14 @@ export function GithubCard(props: CardPropsType) {
         </CardHeaderPill>
       </>
     )
-  }, [selectedTag, selectedDateRange, meta.value, cardSettings, setCardSettings])
+  }, [
+    selectedLanguage,
+    languageOptions,
+    selectedDateRange,
+    meta.value,
+    cardSettings,
+    setCardSettings,
+  ])
 
   return (
     <Card
@@ -78,9 +115,10 @@ export function GithubCard(props: CardPropsType) {
         <MemoizedCardSettings
           url={meta.link}
           id={meta.value}
-          globalTag={GLOBAL_TAG}
           sortBy={sortBy}
-          language={language || GLOBAL_TAG.value}
+          language={selectedLanguage.value}
+          languageOptions={languageOptions}
+          languageMenuLabel="程式語言"
           customStartMenuItems={
             <>
               {dateRanges.map((date) => (
@@ -99,6 +137,7 @@ export function GithubCard(props: CardPropsType) {
             </>
           }
           sortOptions={[
+            { label: '熱門排名', value: 'rank', icon: <MdTrendingUp /> },
             {
               label: '星數',
               value: 'stars_count',
@@ -120,31 +159,15 @@ export function GithubCard(props: CardPropsType) {
       {...props}
     >
       <ListRepoComponent
-        emptyStateFilters={[
-          ...emptyStateProps.emptyStateFilters,
-          ...(selectedDateRange.value !== dateRanges[0].value
-            ? [
-                {
-                  key: 'dateRange',
-                  label: selectedDateRange.label,
-                  onRemove: () =>
-                    setCardSettings(meta.value, {
-                      ...cardSettings,
-                      dateRange: dateRanges[0].value,
-                    }),
-                },
-              ]
-            : []),
-        ]}
-        onClearFilters={() =>
-          setCardSettings(meta.value, {
-            ...cardSettings,
-            language: GLOBAL_TAG.value,
-            dateRange: dateRanges[0].value,
-          })
+        header={
+          data?.isFallback ? (
+            <p className="m-0 px-4 py-2 text-xs text-text-secondary">
+              讀不到 Trending 頁，改列出{selectedDateRange.label}新建立的熱門專案。
+            </p>
+          ) : undefined
         }
         sortBy={sortBy as keyof Repository}
-        items={data}
+        items={data?.repos}
         error={error}
         isLoading={isLoading}
         renderItem={renderItem}

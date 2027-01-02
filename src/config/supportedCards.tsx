@@ -281,7 +281,7 @@ export const SUPPORTED_CARDS: SupportedCardType[] = [
     label: 'GitHub 專案',
     component: GithubCard,
     icon: <SiGithub className="text-source-icon" />,
-    link: 'https://github.com/',
+    link: 'https://github.com/trending',
     type: 'supported',
   },
   {

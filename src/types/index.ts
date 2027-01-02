@@ -81,7 +81,7 @@ export type Repository = BaseEntry & {
   description: string
   owner: string
   forks_count: number
-  stars_in_range: number
+  stars_in_range?: number
   name: string
 }
 

@@ -1,11 +1,12 @@
 import { useCallback } from 'react'
 import { BiCommentDetail, BiSolidCircle } from 'react-icons/bi'
+import { MdTrendingUp } from 'react-icons/md'
 import { Card } from 'src/components/Elements'
 import { ListPostComponent } from 'src/components/List/ListPostComponent'
 import { useUserPreferences } from 'src/stores/preferences'
 import { Article, CardPropsType } from 'src/types'
 import { useShallow } from 'zustand/shallow'
-import { useGetSourceArticles } from '../../api/getSourceArticles'
+import { useGetHackerNews } from '../../api/getHackerNews'
 import { useLazyListLoad } from '../../hooks/useLazyListLoad'
 import { MemoizedCardSettings } from '../CardSettings'
 import ArticleItem from './ArticleItem'
@@ -16,8 +17,7 @@ export function HackernewsCard(props: CardPropsType) {
   const sortBy = useUserPreferences(
     useShallow((state) => state.cardsSettings?.[meta.value]?.sortBy)
   )
-  const { data, isLoading, error } = useGetSourceArticles({
-    source: 'hackernews',
+  const { data, isLoading, error } = useGetHackerNews({
     config: {
       enabled: isVisible,
     },
@@ -39,6 +39,7 @@ export function HackernewsCard(props: CardPropsType) {
           showLanguageFilter={false}
           sortBy={sortBy}
           sortOptions={(defaults) => [
+            { label: '熱門排名', value: 'rank', icon: <MdTrendingUp /> },
             ...defaults,
             {
               label: '分數',

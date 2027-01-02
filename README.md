@@ -64,7 +64,9 @@ npx tsc --noEmit   # 型別檢查
 | 內容 | 來源 |
 | --- | --- |
 | 內建與自訂的 RSS | 直接向各網站讀取；讀不到時改由 `api.hackertab.dev` 代讀 |
-| Hacker News、GitHub 等內建欄位、推薦牆 | 原作者的 `api.hackertab.dev` |
+| Hacker News | 直接讀官方公開 API |
+| GitHub 熱門專案 | 直接讀 `github.com/trending`；讀不到時改用 GitHub 搜尋 API |
+| 其他內建欄位、推薦牆 | 原作者的 `api.hackertab.dev` |
 | 「主題」設定的清單 | 原作者的 `api.hackertab.dev` |
 
 原作者的服務停止時，後兩項會讀不到內容。
