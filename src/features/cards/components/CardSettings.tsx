@@ -18,7 +18,6 @@ import { IoTrashBinOutline } from 'react-icons/io5'
 import { LiaSortSolid } from 'react-icons/lia'
 import { MdDateRange } from 'react-icons/md'
 import { useMediaQuery } from 'react-responsive'
-import { ref } from 'src/config'
 import { useUserPreferences } from 'src/stores/preferences'
 import { useShallow } from 'zustand/shallow'
 import { MY_LANGUAGES_OPTION } from '../config'
@@ -34,6 +33,8 @@ type CardSettingsProps = {
   language?: string
   showLanguageFilter?: boolean
   showDateRangeFilter?: boolean
+  languageOptions?: { label: string; value: string }[]
+  languageMenuLabel?: string
   customStartMenuItems?: React.ReactNode
   sortOptions?: ((defaults: SortOption[]) => SortOption[]) | SortOption[]
 }
@@ -53,6 +54,8 @@ const CardSettings = ({
   language,
   showLanguageFilter = true,
   showDateRangeFilter = true,
+  languageOptions,
+  languageMenuLabel = '主題',
   customStartMenuItems,
   sortOptions,
 }: CardSettingsProps) => {
@@ -65,7 +68,8 @@ const CardSettings = ({
     }))
   )
 
-  const userTagsMemo = useCardLanguageOptions(globalTag)
+  const defaultOptions = useCardLanguageOptions(globalTag)
+  const userTagsMemo = languageOptions ?? defaultOptions
 
   const resolvedSortOptions = useMemo(() => {
     return typeof sortOptions === 'function'
@@ -75,8 +79,7 @@ const CardSettings = ({
 
   const onOpenSourceUrlClicked = useCallback(() => {
     if (!url) return
-    const link = `${url}?${ref}`
-    window.open(link, openLinksNewTab ? '_blank' : '_self')
+    window.open(url, openLinksNewTab ? '_blank' : '_self')
   }, [url, openLinksNewTab])
 
   const firstSpecialIndex = useMemo(
@@ -133,7 +136,7 @@ const CardSettings = ({
             menuClassName={CARD_MENU_CLASS}
             label={
               <span className="flex w-full items-center gap-2">
-                <AiOutlineCode /> 主題
+                <AiOutlineCode /> {languageMenuLabel}
               </span>
             }
           >

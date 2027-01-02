@@ -72,16 +72,7 @@ export type GithubFeedItemData = FeedItem & {
   description?: string
 }
 
-export type AdFeedItemData = {
-  id: string
-  type: 'ad'
-}
-
-export type FeedItemData =
-  | ArticleFeedItemData
-  | GithubFeedItemData
-  | ProductHuntFeedItemData
-  | AdFeedItemData
+export type FeedItemData = ArticleFeedItemData | GithubFeedItemData | ProductHuntFeedItemData
 
 export type Repository = BaseEntry & {
   technology: string
@@ -90,7 +81,7 @@ export type Repository = BaseEntry & {
   description: string
   owner: string
   forks_count: number
-  stars_in_range: number
+  stars_in_range?: number
   name: string
 }
 
@@ -118,7 +109,6 @@ export type SupportedCardType = {
 
 export type CardPropsType = {
   meta: Omit<SupportedCardType, 'component'>
-  withAds: boolean
   knob?: React.ReactNode
   className?: string
 }
@@ -126,7 +116,7 @@ export type CardPropsType = {
 export type BaseItemPropsType<
   T extends {
     id: string
-  },
+  }
 > = {
   item: T
   className?: string

@@ -22,12 +22,6 @@ export type UserPreferencesState = {
   layout: Layout
   theme: Theme
   openLinksNewTab: boolean
-  onboardingCompleted: boolean
-  onboardingResult?: {
-    title: string
-    sources: string[]
-    tags: string[]
-  } | null
   occupation: string | null
   listingMode: ListingMode
   promptEngine: string
@@ -56,8 +50,6 @@ type UserPreferencesStoreActions = {
   setMaxVisibleCards: (maxVisibleCards: number) => void
   setCardSettings: (card: string, settings: CardSettingsType) => void
   clearCardSettingsLanguages: () => void
-  setOccupation: (occupation: string | null) => void
-  markOnboardingAsCompleted: () => void
   setUserCustomCards: (cards: SupportedCardType[]) => void
   updateCardOrder: (prevIndex: number, newIndex: number) => void
   setDNDDuration: (value: DNDDuration) => void
@@ -81,7 +73,6 @@ export const useUserPreferences = create(
       cardsSettings: {},
       maxVisibleCards: 3,
       theme: 'system',
-      onboardingCompleted: true,
       promptEngine: 'Google',
       promptEngines: [],
       listingMode: 'normal',
@@ -153,14 +144,6 @@ export const useUserPreferences = create(
               { ...settings, language: undefined },
             ])
           ),
-        })),
-      markOnboardingAsCompleted: () =>
-        set(() => ({
-          onboardingCompleted: true,
-        })),
-      setOccupation: (occupation: string | null) =>
-        set(() => ({
-          occupation: occupation,
         })),
       setUserCustomCards: (cards: SupportedCardType[]) => set({ userCustomCards: cards }),
       updateCardOrder: (prevIndex: number, newIndex: number) =>
@@ -293,9 +276,8 @@ export const useUserPreferences = create(
 
           return {
             ...state,
-            onboardingCompleted: true,
             userSelectedTags: newTags,
-            occupation: state.onboardingResult?.title || '',
+            occupation: null,
           }
         }
         return state

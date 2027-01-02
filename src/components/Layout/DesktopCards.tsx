@@ -28,10 +28,9 @@ import { SelectedCard, SupportedCardType } from 'src/types'
 type SortableItemProps = {
   id: string
   card: SupportedCardType
-  withAds: boolean
 }
 
-const SortableItem = ({ id, card, withAds }: SortableItemProps) => {
+const SortableItem = ({ id, card }: SortableItemProps) => {
   const { attributes, listeners, setNodeRef, isDragging, transform, transition } = useSortable({
     id,
   })
@@ -49,7 +48,6 @@ const SortableItem = ({ id, card, withAds }: SortableItemProps) => {
         <Component
           meta={card}
           className={clsx(isDragging && 'opacity-50')}
-          withAds={withAds}
           knob={
             <DesktopBreakpoint>
               <button
@@ -160,7 +158,7 @@ export const DesktopCards = ({
           strategy={horizontalListSortingStrategy}
         >
           {memoCards.map(({ id, card }, index) => {
-            return <SortableItem key={id} id={id} card={card} withAds={index === 0} />
+            return <SortableItem key={id} id={id} card={card} />
           })}
         </SortableContext>
       </DndContext>

@@ -8,16 +8,12 @@ export const BUILD_TARGET = (import.meta.env.VITE_BUILD_TARGET as 'web' | 'exten
 export const SENTRY_DSN = import.meta.env.VITE_SENTRY_DSN
 
 // Meta
-export const name = 'Hackertab.dev'
-export const slogan = '— Stay updated with the new technology and trends'
+export const name = 'ame-yuki-tab'
 export const upstreamRepository = 'https://github.com/medyo/hackertab.dev'
 export const repository = 'https://github.com/Playground-by-Linus/ame-yuki-tab'
-export const ref = 'ref=hackertab.dev'
-export const contactEmail = 'hello@hackertab.dev'
+// 登入與內容仍由原作者的服務提供，條款也以原作者的為準。
 export const privacyPolicyLink = 'https://www.hackertab.dev/privacy-policy'
 export const termsAndConditionsLink = 'https://www.hackertab.dev/terms-and-conditions'
-export const changeLogLink = 'https://api.github.com/repos/medyo/hackertab.dev/releases'
-export const twitterHandle = '@hackertabdev'
 
 export const LS_PREFERENCES_KEY = 'hackerTabPrefs'
 export const MAX_ITEMS_PER_CARD = 50

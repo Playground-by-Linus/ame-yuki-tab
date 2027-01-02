@@ -1,7 +1,7 @@
 {
-  "short_name": "Hackertab.dev",
-  "name": "Hackertab – Dev News & GitHub in New Tab",
-  "description": "Developer news from GitHub Trending, Hacker News, and more, all in your new tab.",
+  "short_name": "ame-yuki-tab",
+  "name": "ame-yuki-tab",
+  "description": "雨夜與雪日的窗景，配上開發工具、AI 與設計的每日內容。",
   "icons": [
     {
       "src": "/logos/logoVector.svg",
@@ -17,22 +17,6 @@
       "src": "/logos/logo512.png",
       "type": "image/png",
       "sizes": "512x512"
-    }
-  ],
-  "screenshots": [
-    {
-      "src": "/screenshots/screenshot_mobile_1.webp",
-      "sizes": "485x1024",
-      "type": "image/webp",
-      "form_factor": "narrow",
-      "label": "Hackertab is available on Desktop and Mobile."
-    },
-    {
-      "src": "/screenshots/screenshot_desktop_1.webp",
-      "sizes": "1280x720",
-      "type": "image/webp",
-      "form_factor": "wide",
-      "label": "Hackertab is available on Desktop and Mobile."
     }
   ],
   "start_url": "/?source=pwa",

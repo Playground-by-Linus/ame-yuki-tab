@@ -14,10 +14,9 @@ import { getSafeHttpUrl } from 'src/utils/UrlUtils'
 
 type BookmarkItemProps = {
   item: BookmarkedPost
-  appendRef?: boolean
 }
 
-export const BookmarkItem = ({ item, appendRef = false }: BookmarkItemProps) => {
+export const BookmarkItem = ({ item }: BookmarkItemProps) => {
   const { unbookmarkPost } = useBookmarks()
   const { userCustomCards } = useUserPreferences()
 
@@ -42,7 +41,6 @@ export const BookmarkItem = ({ item, appendRef = false }: BookmarkItemProps) => 
       <CardLink
         className="flex flex-col gap-2"
         link={item.url}
-        appendRef={appendRef}
         analyticsAttributes={analyticsAttrs}
       >
         <div className="text-base font-bold text-text-primary">{item.title}</div>
@@ -89,7 +87,7 @@ export const BookmarkSettings = () => {
     const downloadURL = URL.createObjectURL(blob)
     const link = document.createElement('a')
     link.href = downloadURL
-    link.download = 'hackertabBookmarks'
+    link.download = 'ame-yuki-tab-bookmarks.json'
     link.click()
   }
 

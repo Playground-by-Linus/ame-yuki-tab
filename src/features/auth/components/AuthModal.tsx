@@ -89,7 +89,7 @@ export const AuthModal = ({ showAuth }: AuthModalProps) => {
     } catch {
       setAuthError({
         message:
-          '無法要求登入權限。請打開 Firefox 的附加元件管理員，選擇 Hackertab，在「權限」允許存取 hackertab.dev，再重新登入。',
+          '無法要求登入權限。請打開 Firefox 的附加元件管理員，選擇 ame-yuki-tab，在「權限」允許存取 hackertab.dev，再重新登入。',
         retry: { label: '再試一次' },
       })
     }
@@ -101,7 +101,7 @@ export const AuthModal = ({ showAuth }: AuthModalProps) => {
       onClose={closeAuthModal}
       header={{
         className: 'justify-center text-center',
-        title: '加入 Hackertab',
+        title: '登入 ame-yuki-tab',
         icon: <IoHeartCircle className="text-xl" />,
       }}
       className="md:max-w-sm">

@@ -1,15 +1,14 @@
 import { useEffect, useMemo, useState } from 'react'
 import { AiFillMobile } from 'react-icons/ai'
 import { BsChevronDown, BsChevronUp, BsFillGearFill, BsFillShieldLockFill } from 'react-icons/bs'
-import { FaDatabase, FaGithub, FaPaintBrush, FaRobot, FaServer } from 'react-icons/fa'
+import { FaDatabase, FaPaintBrush, FaRobot, FaServer } from 'react-icons/fa'
 import { IoMdSearch } from 'react-icons/io'
 import { RiDeviceFill } from 'react-icons/ri'
 import { SiBnbchain } from 'react-icons/si'
 import BeatLoader from 'react-spinners/BeatLoader'
-import { Button, ChipsSet, SearchBar } from 'src/components/Elements'
+import { ChipsSet, SearchBar } from 'src/components/Elements'
 import { showToast } from 'src/components/Elements/Toast'
 import { SettingsContentLayout } from 'src/components/Layout/SettingsContentLayout/SettingsContentLayout'
-import { upstreamRepository } from 'src/config'
 import { Tag, useRemoteConfigStatus, useRemoteConfigStore } from 'src/features/remoteConfig'
 import { trackLanguageAdd, trackLanguageRemove } from 'src/lib/analytics'
 import { useUserPreferences } from 'src/stores/preferences'
@@ -48,11 +47,6 @@ export const TopicSettings = () => {
   const { isLoading: isRemoteConfigLoading, isError: isRemoteConfigError } = useRemoteConfigStatus()
 
   const [searchKeyword, setSearchKeyword] = useState<string>('')
-  const suggestionIssueUrl = `${upstreamRepository}/issues/new?title=${encodeURIComponent(
-    `Please add the following missing technology${
-      searchKeyword.trim() ? `: ${searchKeyword.trim()}` : ''
-    }`
-  )}`
   const filteredTags = useMemo(() => {
     if (searchKeyword.trim() === '') {
       return tags
@@ -90,17 +84,7 @@ export const TopicSettings = () => {
   }, [searchKeyword, groupedTags])
 
   return (
-    <SettingsContentLayout
-      title="主題"
-      description={`GitHub、DEV 這類來源會依主題篩選內容。`}
-      actions={
-        <Button
-          startIcon={<FaGithub />}
-          className="shrink-0 whitespace-nowrap"
-          onClick={() => window.open(suggestionIssueUrl, '_blank', 'noopener,noreferrer')}>
-          建議新主題
-        </Button>
-      }>
+    <SettingsContentLayout title="主題" description={`GitHub、DEV 這類來源會依主題篩選內容。`}>
       {userSelectedTags.length > 0 ? (
         <ChipsSet
           canSelectMultiple={true}
@@ -160,16 +144,6 @@ export const TopicSettings = () => {
               <div>
                 <p className="m-auto p-4 text-center text-base leading-6">
                   找不到，換個關鍵字試試看。
-                  <br />
-                  如果少了某個主題，可以到原專案
-                  <a
-                    href={suggestionIssueUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="font-bold underline underline-offset-2">
-                    提出建議
-                  </a>
-                  。
                 </p>
               </div>
             ) : (

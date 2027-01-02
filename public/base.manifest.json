@@ -1,14 +1,16 @@
 {
   "manifest_version": 3,
-  "name": "Hackertab 個人版",
+  "name": "ame-yuki-tab",
   "description": "雨夜與雪日的窗景，配上開發工具、AI 與設計的每日內容。改作自 medyo 的 Hackertab。",
   "chrome_url_overrides": {
     "newtab": "index.html"
   },
   "host_permissions": [
     "https://*.hackertab.dev/*",
+    "https://github.com/*",
     "https://simonwillison.net/*",
     "https://www.spoon-tamago.com/*",
+    "https://spoon-tamago.com/*",
     "https://www.ithome.com.tw/*",
     "https://sidebar.io/*",
     "https://tympanus.net/*",

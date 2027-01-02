@@ -1,26 +1,12 @@
-<?xml version="1.0" encoding="UTF-8"?>
-<svg width="1200px" height="1200px" viewBox="0 0 1200 1200" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
-    <title>Artboard Copy</title>
-    <defs>
-        <rect id="path-1" x="510" y="-28" width="142" height="199"></rect>
-        <filter x="-28.2%" y="-28.6%" width="156.3%" height="140.2%" filterUnits="objectBoundingBox" id="filter-2">
-            <feOffset dx="0" dy="-17" in="SourceAlpha" result="shadowOffsetOuter1"></feOffset>
-            <feGaussianBlur stdDeviation="10.5" in="shadowOffsetOuter1" result="shadowBlurOuter1"></feGaussianBlur>
-            <feColorMatrix values="0 0 0 0 0   0 0 0 0 0   0 0 0 0 0  0 0 0 0.194875437 0" type="matrix" in="shadowBlurOuter1"></feColorMatrix>
-        </filter>
-    </defs>
-    <g id="Artboard-Copy" stroke="none" stroke-width="1" fill="none" fill-rule="evenodd">
-        <rect fill="#000000" x="0" y="0" width="1200" height="1200"></rect>
-        <g id="Group" transform="translate(125.000000, 295.000000)">
-            <rect id="Rectangle" fill="#FFFFFF" x="0" y="0" width="142" height="610"></rect>
-            <rect id="Rectangle-Copy" fill="#FFFFFF" x="340" y="0" width="142" height="610"></rect>
-            <rect id="Rectangle-Copy-2" fill="#FFFFFF" x="680" y="0" width="142" height="610"></rect>
-            <rect id="Rectangle-Copy-3" fill="#FFFFFF" transform="translate(241.000000, 305.500000) rotate(-90.000000) translate(-241.000000, -305.500000) " x="170" y="206" width="142" height="199"></rect>
-            <g id="Rectangle-Copy-3" transform="translate(581.000000, 71.500000) rotate(-90.000000) translate(-581.000000, -71.500000) ">
-                <use fill="black" fill-opacity="1" filter="url(#filter-2)" xlink:href="#path-1"></use>
-                <use fill="#FFFFFF" fill-rule="evenodd" xlink:href="#path-1"></use>
-            </g>
-            <rect id="Rectangle-Copy-3" fill="#FFFFFF" transform="translate(921.000000, 71.500000) rotate(-90.000000) translate(-921.000000, -71.500000) " x="850" y="-28" width="142" height="199"></rect>
-        </g>
-    </g>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <defs><clipPath id="w"><rect width="512" height="512" rx="112"/></clipPath></defs>
+  <g clip-path="url(#w)">
+    <path fill="#1d2a2d" d="M0 0h256v512H0z"/>
+    <path fill="#dfe6e4" d="M256 0h256v512H256z"/>
+    <g stroke="#8fb0ab" stroke-width="14" stroke-linecap="round"><path d="M78 74v52M152 40v52M52 330v52M118 380v52"/></g>
+    <g fill="#fff"><circle cx="304" cy="84" r="15"/><circle cx="372" cy="52" r="11"/><circle cx="440" cy="106" r="16"/><circle cx="462" cy="352" r="13"/><circle cx="330" cy="360" r="12"/><circle cx="396" cy="414" r="17"/></g>
+    <path fill="none" stroke="#c9913f" stroke-width="22" stroke-linecap="round" d="M256 280v116a36 36 0 0 1-72 0"/>
+    <path fill="#c0382b" d="M76 294C76 194 156 122 256 122s180 72 180 172c-24-26-66-26-90 0-24-26-66-26-90 0-24-26-66-26-90 0-24-26-66-26-90 0z"/>
+    <path fill="#8a2419" d="M256 122c-60 40-90 100-90 172 24-26 66-26 90 0 24-26 66-26 90 0 0-72-30-132-90-172z" opacity=".55"/>
+  </g>
 </svg>
